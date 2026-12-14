@@ -7,9 +7,9 @@ Bu proje, gerçek metro hava kompresörü zaman serisi (**MetroPT-3**) ve turbof
 ## Proje Özeti
 
 - **Çevrimdışı Makine Öğrenmesi (P1):**
-  - **MetroPT-3 (Anomali ve Erken Uyarı):** 1.516.948 ham satırdan çıkarılan 252.709 kayan pencere (10~dk genişlik, 1~dk adım, 43 öznitelik) üzerinde sızıntısız zaman bazlı ayrımla **Isolation Forest**, **PyTorch Dense Autoencoder** ve 3 sınıflı **Leave-One-Failure-Out (LOFO) XGBoost** modellerinin olay bazlı metriklerle (arıza yakalama, erken uyarı süresi, günlük yanlış alarm) değerlendirilmesi.
-  - **NASA C-MAPSS FD001 (RUL Kestirimi):** Motor bazlı ayrımla (80 eğitim / 20 doğrulama / 100 test motoru, RUL üst sınırı $= 125$, pencere $= 30$ döngü) **XGBoost**, **LSTM** ve **1D-CNN** modellerinin RMSE, MAE ve asimetrik NASA skoru ile karşılaştırılması.
-- **Canlı IoT Hattı (P2):** MetroPT-3 verisinin parametrik hızla MQTT üzerinden yeniden oynatılması, Edge Gateway'de gerçek zamanlı kayan pencere öznitelik çıkarımı, 3 modelin paralel çıkarımı ve ardışık $k \ge 3$ pencere alarm kuralı, InfluxDB 2.7'ye kayıt ve Grafana canlı izleme panosu + Unified Alerting.
+  - **MetroPT-3 (Anomali ve Erken Uyarı):** 1.516.948 ham satırdan çıkarılan 252.709 kayan pencere (10 dk genişlik, 1 dk adım, 43 öznitelik) üzerinde denetimsiz modellerde (**Isolation Forest**, **PyTorch Dense Autoencoder**) sızıntısız kronolojik ayrımla, 3 sınıflı denetimli **XGBoost**'ta ise **Leave-One-Failure-Out (LOFO)** zaman bloklarıyla olay bazlı metriklerin (arıza yakalama, erken uyarı süresi, günlük yanlış alarm) değerlendirilmesi.
+  - **NASA C-MAPSS FD001 (RUL Kestirimi):** Motor bazlı ayrımla (80 eğitim / 20 doğrulama / 100 test motoru, RUL üst sınırı = 125, pencere = 30 döngü) **XGBoost**, tek yönlü **LSTM** ve **1D-CNN** modellerinin RMSE, MAE ve asimetrik NASA skoru ile karşılaştırılması.
+- **Canlı IoT Hattı (P2):** MetroPT-3 verisinin parametrik hızla MQTT üzerinden yeniden oynatılması, Edge Gateway'de gerçek zamanlı kayan pencere öznitelik çıkarımı, 3 modelin paralel çıkarımı ve ardışık k ≥ 3 pencere alarm kuralı, InfluxDB 2.7'ye kayıt ve Grafana canlı izleme panosu + Unified Alerting.
 - **Ağ ve İletişim Deneyleri (P3):** Yalıtılmış Docker + Linux `tc netem` test düzeneğinde temiz ağ QoS 0/1/2 (E1), bozulmuş ağ paket kaybı/gecikme (E2), gerçek tünel/hücresel bağlantı kesintilerinin ML tahminine etkisi (E3), kaynak kısıtlı cihaz tampon politikası (E3-B), Bulut vs Uç vs Uç+ bant genişliği (E4) ve TLS 8883 güvenlik ek yükü (E5).
 - **Akademik Rapor ve Sunum (P4):** IEEE konferans formatında (iki sütun, Türkçe) `tectonic` ile derlenen makale (`report/main.pdf`) ve 12 slaytlık sunum + canlı demo rehberi (`report/sunum_notlari.md`).
 
@@ -164,7 +164,7 @@ Ana yığına dokunmadan yalıtılmış deney konteynerlerini ayağa kaldırır,
 Tüm sayılar doğrudan `results/` altındaki JSON ve CSV dosyalarından alınmıştır.
 
 ### MetroPT-3 Anomali ve Erken Uyarı (`results/metrics_metropt.json`)
-*Kayan pencere: 600 sn genişlik, 60 sn adım, 43 öznitelik, ardışık $k \ge 3$ alarm kuralı.*
+*Kayan pencere: 600 sn genişlik, 60 sn adım, 43 öznitelik, ardışık k ≥ 3 alarm kuralı.*
 
 | Model | Ön-Arıza Yakalama | Toplam Olay | F1 / F2 / F3 / F4 Ofseti (dk)* | Yanlış Alarm / Gün | Tüm-Arıza F1 / PR-AUC | Ön-Arıza PR-AUC |
 |---|---:|---:|---|---:|---:|---:|
@@ -196,7 +196,7 @@ Tüm sayılar doğrudan `results/` altındaki JSON ve CSV dosyalarından alınm�
 | E2 — 200 ms / %20 kayıp | 2 | 2.079,6 | 3.037,7 | 461,7 | %9,2 |
 
 #### E3 (Ana Deney — Bağlantı Kesintileri, Arıza #3, 60× Sıkıştırma, 4.359 Satır / 710 Pencere)
-| QoS | Kesinti (%) | Kopma | Satır Teslimi | Geçerli Pencere | IF Ofset (Veri / Gerçek, dk) | AE Ofset (Veri / Gerçek, dk) | XGB F1 |
+| QoS | Kesinti (%) | Kopma | Satır Teslimi | Geçerli Pencere | IF Ofset (Veri / Gerçek, dk) | AE Ofset (Veri / Gerçek, dk) | XGB† (Örn. İçi) F1 |
 |---:|---:|---:|---:|---:|---|---|---:|
 | 0 | 0 | 0 | %100,00 | 710 (%100,0) | +5,97 / +5,97 | +0,97 / +0,97 | 0,9016 |
 | 0 | 1 | 1 | %98,97 | 703 (%99,0) | +5,97 / +5,97 | +0,97 / +0,97 | 0,9016 |
@@ -206,21 +206,26 @@ Tüm sayılar doğrudan `results/` altındaki JSON ve CSV dosyalarından alınm�
 | 1 | 10 | 16 | %100,00 | 710 (%100,0) | +5,97 / +3,98 | +0,97 / +0,97 | 0,9016 |
 | 1 | 20 | 30 | %100,00 | 710 (%100,0) | +5,97 / +0,76 | +0,97 / +0,73 | 0,9016 |
 
+*\*Not: AE'de %20 QoS 0 kesintisinde ofset -9,03 dk'dır (arıza başlangıcından 9,03 dk sonra; +0,97 dk referansına göre 10,0 dk gecikme). †E3'teki (ve canlı Arıza #2 demosundaki) XGBoost, `models/metropt/` içinde tüm arızalarla eğitilmiş final modeldir — örneklem içi (in-sample) olup yalnızca karşılaştırma/hat doğrulaması amaçlıdır, genelleme performansı değildir (dürüst LOFO sonucu Arıza #3 için -2 dk, katman F1 = 0,0067; Arıza #2 için +2 dk).*
+
 #### E4 (Bant Genişliği, QoS 1) ve E5 (TLS 8883)
 | Mimari (E4, QoS 1) | Mesaj / Gün | MQTT Trafiği / Gün | Tel Trafiği / Gün (Tasarruf) | 100 Tren Filosu / Ay |
 |---|---:|---:|---|---:|
 | Bulut (Ham Veri) | 8.640 | 2.953,7 KB | 4.069,0 KB (Referans) | 11,642 GB |
 | Uç (Öznitelikler) | 1.440 | 1.746,1 KB (-%40,9) | 1.932,6 KB (**-%52,5**) | 5,529 GB |
-| **Uç+ (Alarm + Saatlik Özet)** | **25,7** | **12,1 KB (-%99,59)** | **15,4 KB (-%99,62)** | **0,044 GB (~264×)** |
+| **Uç+ (Modellenmiş: Alarm + Saatlik Özet)** | **25,7\*** | **12,1 KB (-%99,59)** | **15,4 KB (-%99,62)** | **0,044 GB (~264×)** |
 
-- **E5 (RSA-2048 TLS 8883):** El sıkışma süresi 2,28 ms → **48,59 ms (21,4×)** ve trafiği 519,4 B → **6.452,2 B (12,4×)** artar; ancak **kalıcı oturumda** (100 msg/s) mesaj başına toplam tel ek yükü QoS 0'da **+%4,2** (941,3 → 981,2 B), QoS 1'de **+%8,8** (954,2 → 1.038,2 B) düzeyinde kalır.
+*\*Uç+ günlük mesaj sayısı (25,7 msg/gün) ölçülmüş değil, saatlik özet (24 msg/gün) + P1 Autoencoder gözlenen alarm oranından (1,7 msg/gün) modellenmiştir; mesaj başına tel baytı Docker `/proc/net/dev` üzerinden ölçülmüştür.*
+
+- **E5 (RSA-2048 TLS 8883):** El sıkışma süresi 2,28 ms → **48,59 ms (21,4×)** ve trafiği 519,4 B → **6.452,2 B (12,4×)** artar; ancak **kalıcı oturumda** (100 msg/s) mesaj başına toplam tel ek yükü QoS 0'da **+%4,2** (941,3 → 981,2 B), QoS 1'de **+%8,8** (954,2 → 1.038,2 B) düzeyinde kalır (1000 msg/s QoS 1 medyan gecikme farkı: -0,016 ms).
 
 ---
 
 ## Bilinen Sınırlamalar
 
-1. **İstatistiksel Örneklem Boyutu:** MetroPT-3 veri seti 7 ayda yalnızca **4 belgelenmiş hava kaçağı arızası** içerir; bu nedenle modeller arası performans farklarında geniş istatistiksel belirsizlik vardır.
-2. **Zaman Sıkıştırma ve Keepalive Ölçekleme (E3):** E3'te 60× zaman sıkıştırması kullanılırken Linux TCP RTO (~0,2–1,6 sn) ve Paho yeniden bağlanma beklemesi (~1–2 duvar-sn) ölçeklenmez; bu süre veri zamanında ~1–2 dk ek çevrimdışı pencereye dönüşür. Ayrıca 5–8 dk kesintilerde gerçek keepalive zaman aşımı gözlemek için `keepalive=2 sn` (120 sn veri zamanı eşdeğeri) seçilmiştir.
-3. **E3-B Senaryosunun Yorumu:** E3-B'de gözlenen yüksek QoS 0 kaybı (%87,9'a kadar) MQTT QoS'un TCP üzerindeki doğal davranışı değil, 32 mesajlık sınırlı cihaz tampon politikası ile ~1400× hızlandırılmış oynatmanın birleşik etkisidir.
-4. **E2 Hipotezi:** Yüksek paket kaybında QoS 1'in QoS 0'dan daha düşük medyan gecikme vermesi için önerilen PUBACK / TCP Fast Retransmit açıklaması paket düzeyinde `tcpdump` ile doğrulanmamış bir hipotezdir.
-5. **Simülasyon Ortamı:** Tüm canlı akış ve ağ deneyleri fiziksel gömülü donanım (ESP32/PLC) yerine tek bir makinede Docker Desktop Linux VM üzerinde yürütülmüştür; yerel geliştirme broker'ında `allow_anonymous true` yalnızca demo amaçlı açıktır (üretimde TLS + kimlik doğrulama zorunludur).
+1. **İstatistiksel Örneklem Boyutu ve LOFO Sınırlılığı:** MetroPT-3 veri seti 7 ayda yalnızca **4 belgelenmiş hava kaçağı arızası** içerir; modeller arası farklarda geniş belirsizlik vardır. Ayrıca denetimsiz modeller (IF, AE) ileri-zamanlı kronolojik ayrımla değerlendirilirken, XGBoost LOFO katmanları erken bir arızayı test ederken sonraki bloklardaki (gelecekteki) arızaları eğitimde görebilmekte ve blok sınırlarında kayan pencere örtüşmesini temizleyen bir *purge* boşluğu uygulanmamaktadır.
+2. **E3 ve Canlı Demoda Örneklem İçi XGBoost:** `models/metropt/xgboost_classifier.joblib` tüm arızalarla (#2 ve #3 dahil) eğitilmiş final model olduğundan, E3 ve canlı Arıza #2 demosundaki XGBoost çıktıları örneklem içi (in-sample) olup genelleme performansı olarak yorumlanmamalıdır (dürüst genelleme için `results/metrics_metropt.json` LOFO OOF sonuçları geçerlidir).
+3. **Zaman Sıkıştırma ve Keepalive Ölçekleme (E3):** E3'te 60× zaman sıkıştırması kullanılırken Linux TCP RTO (~0,2–1,6 sn) ve Paho yeniden bağlanma beklemesi (~1–2 duvar-sn) ölçeklenmez; bu süre veri zamanında ~1–2 dk ek çevrimdışı pencereye dönüşür. Ayrıca 5–8 dk kesintilerde gerçek keepalive zaman aşımı gözlemek için `keepalive=2 sn` (120 sn veri zamanı eşdeğeri) seçilmiştir.
+4. **E3-B Senaryosunun Yorumu:** E3-B'de gözlenen yüksek QoS 0 kaybı (%87,9'a kadar) MQTT QoS'un TCP üzerindeki doğal davranışı değil, 32 mesajlık sınırlı cihaz tampon politikası ile 1.400 satır/sn (~14.000× zaman sıkıştırma) hızlandırılmış oynatmanın birleşik etkisidir.
+5. **E2 Hipotezi:** Yüksek paket kaybında QoS 1'in QoS 0'dan daha düşük medyan gecikme vermesi için önerilen PUBACK / TCP Fast Retransmit açıklaması paket düzeyinde `tcpdump` ile doğrulanmamış bir hipotezdir.
+6. **Simülasyon Ortamı:** Tüm canlı akış ve ağ deneyleri fiziksel gömülü donanım (ESP32/PLC) yerine tek bir makinede Docker Desktop Linux VM üzerinde yürütülmüştür; yerel geliştirme broker'ında `allow_anonymous true` yalnızca demo amaçlı açıktır (üretimde TLS + kimlik doğrulama zorunludur).

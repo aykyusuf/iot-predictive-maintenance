@@ -43,10 +43,10 @@
 \renewcommand{\IEEEkeywordsname}{Anahtar Kelimeler}
 
 % Kompakt IEEE float boşlukları (6-8 sayfa hedefi)
-\setlength{\textfloatsep}{6pt plus 1.5pt minus 2pt}
-\setlength{\dbltextfloatsep}{6pt plus 1.5pt minus 2pt}
-\setlength{\floatsep}{5pt plus 1pt minus 1.5pt}
-\setlength{\dblfloatsep}{5pt plus 1pt minus 1.5pt}
+\setlength{\textfloatsep}{5pt plus 1.5pt minus 1.5pt}
+\setlength{\dbltextfloatsep}{5pt plus 1.5pt minus 1.5pt}
+\setlength{\floatsep}{4.5pt plus 1pt minus 1pt}
+\setlength{\dblfloatsep}{4.5pt plus 1pt minus 1pt}
 \setlength{\abovecaptionskip}{3pt}
 \setlength{\belowcaptionskip}{1pt}
 \def\IEEEbibitemsep{0pt plus .2pt}
@@ -67,7 +67,7 @@
 \maketitle
 
 \begin{abstract}
-Endüstriyel Nesnelerin İnterneti (IIoT) tabanlı kestirimci bakım (PdM) sistemleri plansız duruşları önlemeyi hedefler; ancak çoğu çalışma makine öğrenmesini (ML) çevrimdışı değerlendirerek MQTT QoS, tünel/hücresel kesintiler, bant genişliği ve TLS'nin tahmin kalitesine etkisini ihmal eder. Bu çalışmada Eclipse Mosquitto, Edge Gateway, üçlü ML çıkarım servisi, InfluxDB ve Grafana'dan oluşan uçtan uca konteynerleştirilmiş bir IIoT PdM mimarisi kurulmuş; gerçek MetroPT-3 hava kompresörü ve NASA C-MAPSS FD001 veri setlerinde değerlendirilmiştir. Sızıntısız zaman bazlı ayrımla Isolation Forest 4/4 arızayı 6--113~dk önce (1,326 yanlış alarm/gün), Dense Autoencoder 3/4 ön-arıza ve 4/4 toplam olay oranıyla (0,813/gün) yakalarken, 3 sınıflı LOFO XGBoost görmediği Arıza~\#4'ü kaçırmıştır. C-MAPSS FD001 RUL kestiriminde XGBoost (RMSE~13,58; NASA~265,12), LSTM (14,76; 340,44) ve 1D-CNN'i (18,25; 702,26) geçmiştir. Yalıtılmış \texttt{tc netem} deneylerinde 200~ms / \%20 kayıpta QoS~2 $\le$1~sn SLA'sı \%9,2'ye düşerken QoS~1 \%92,5'te kalmıştır. Tünel kesintisinde (E3) QoS~0 satırların \%26,3'ünü kaybedip Autoencoder uyarısını 9,03~dk geciktirirken, kalıcı oturumlu QoS~1 tüm satırları kurtarmış ancak çevrimdışı kuyruk gerçek zamanlı uyarıyı 5,20~dk kısaltmıştır. Uç öznitelik çıkarımı tel trafiğini \%52,5, Uç+ çıkarım \%99,62 (100 trende 11,64 $\to$ 0,044~GB/ay) azaltmakta; kalıcı TLS mesaj başına $<\%9$ ek yük getirmektedir.
+Endüstriyel Nesnelerin İnterneti (IIoT) tabanlı kestirimci bakım (PdM) sistemleri plansız duruşları önlemeyi hedefler; ancak çoğu çalışma makine öğrenmesini (ML) çevrimdışı değerlendirerek MQTT QoS, tünel/hücresel kesintiler, bant genişliği ve TLS'nin tahmin kalitesine etkisini ihmal eder. Bu çalışmada Eclipse Mosquitto, Edge Gateway, üçlü ML çıkarım servisi, InfluxDB ve Grafana'dan oluşan uçtan uca konteynerleştirilmiş bir IIoT PdM mimarisi kurulmuş; gerçek MetroPT-3 hava kompresörü ve NASA C-MAPSS FD001 veri setlerinde değerlendirilmiştir. Denetimsiz modellerde sızıntısız kronolojik ayrımla Isolation Forest 4/4 arızayı 6--113~dk önce (1,326 yanlış alarm/gün), Dense Autoencoder 3/4 ön-arıza ve 4/4 toplam olay oranıyla (0,813/gün) yakalarken, 3 sınıflı LOFO XGBoost değerlendirmesi görmediği Arıza~\#4'ü kaçırmıştır. C-MAPSS FD001 RUL kestiriminde XGBoost (RMSE~13,58; NASA~265,12), LSTM (14,76; 340,44) ve 1D-CNN'i (18,25; 702,26) geçmiştir. Yalıtılmış \texttt{tc netem} deneylerinde 200~ms / \%20 kayıpta QoS~2 $\le$1~sn SLA'sı \%9,2'ye düşerken QoS~1 \%92,5'te kalmıştır. Tünel kesintisinde (E3) QoS~0 satırların \%26,3'ünü kaybedip Autoencoder uyarısını referansa göre 10,0~dk geciktirerek arıza sonrasına ($-9{,}03$~dk ofset) taşırken, kalıcı oturumlu QoS~1 tüm satırları kurtarmış ancak çevrimdışı kuyruk gerçek zamanlı uyarıyı 5,20~dk kısaltmıştır. Uç öznitelik çıkarımı tel trafiğini \%52,5, modellenen Uç+ çıkarım \%99,62 (100 trende 11,64 $\to$ 0,044~GB/ay) azaltmakta; kalıcı TLS mesaj başına $<\%9$ ek yük getirmektedir.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -76,7 +76,7 @@ Kestirimci bakım, Endüstriyel IoT, MQTT QoS, anomali tespiti, kalan faydalı �
 
 \vspace{2pt}
 \begin{otherlanguage}{english}
-\noindent\textit{\textbf{Abstract}---Industrial IoT (IIoT) predictive maintenance (PdM) aims to prevent unplanned downtime, yet most studies evaluate ML offline, overlooking MQTT QoS, tunnel disconnects, bandwidth, and TLS overhead. We present an end-to-end containerized IIoT PdM stack (Mosquitto, Edge Gateway, three-model inference, InfluxDB, Grafana) evaluated on real MetroPT-3 compressor data and NASA C-MAPSS FD001. Under chronological, leakage-free splits, Isolation Forest catches 4/4 failures 6--113~min early (1.326 false alarms/day) and Dense Autoencoder catches 3/4 pre-failure (4/4 total, 0.813/day), while 3-class LOFO XGBoost misses the unseen Failure~\#4. On C-MAPSS FD001, tabular-window XGBoost (RMSE~13.58, NASA~265.12) outperforms LSTM (14.76, 340.44) and 1D-CNN (18.25, 702.26). Under \texttt{tc netem} (200~ms, 20\% loss), QoS~2 drops to 9.2\% $\le$1~s SLA vs.\ 92.5\% for QoS~1. Under tunnel outages (E3), QoS~0 loses up to 26.3\% of rows and delays Autoencoder detection by 9.03~min, whereas persistent-session QoS~1 recovers 100\% of rows with up to 5.20~min real-time queueing delay. Edge feature extraction cuts wire traffic by 52.5\%, Edge+ inference by 99.62\% (11.64 to 0.044~GB/month per 100 trains), and persistent TLS adds under 9\% overhead.}
+\noindent\textit{\textbf{Abstract}---Industrial IoT (IIoT) predictive maintenance (PdM) aims to prevent unplanned downtime, yet most studies evaluate ML offline, overlooking MQTT QoS, tunnel disconnects, bandwidth, and TLS overhead. We present an end-to-end containerized IIoT PdM stack (Mosquitto, Edge Gateway, three-model inference, InfluxDB, Grafana) evaluated on real MetroPT-3 compressor data and NASA C-MAPSS FD001. Under chronological, leakage-free splits for unsupervised models, Isolation Forest catches 4/4 failures 6--113~min early (1.326 false alarms/day) and Dense Autoencoder catches 3/4 pre-failure (4/4 total, 0.813/day), while 3-class LOFO XGBoost misses the unseen Failure~\#4. On C-MAPSS FD001, tabular-window XGBoost (RMSE~13.58, NASA~265.12) outperforms LSTM (14.76, 340.44) and 1D-CNN (18.25, 702.26). Under \texttt{tc netem} (200~ms, 20\% loss), QoS~2 drops to 9.2\% $\le$1~s SLA vs.\ 92.5\% for QoS~1. Under tunnel outages (E3), QoS~0 loses up to 26.3\% of rows and delays Autoencoder detection by 10.0~min relative to baseline (to 9.03~min post-onset), whereas persistent-session QoS~1 recovers 100\% of rows with up to 5.20~min real-time queueing delay. Edge feature extraction cuts wire traffic by 52.5\%, modeled Edge+ inference by 99.62\% (11.64 to 0.044~GB/month per 100 trains), and persistent TLS adds under 9\% overhead.}
 
 \vspace{2pt}
 \noindent\textit{\textbf{Index Terms}---Predictive maintenance, Industrial IoT, MQTT QoS, anomaly detection, remaining useful life, edge computing, MetroPT-3, C-MAPSS.}
@@ -92,7 +92,7 @@ Bununla birlikte, gerçek saha koşullarında çalışan bir IoT kestirimci bak�
 Bu çalışmada söz konusu boşluğu kapatmak amacıyla, sensör akışından canlı görselleştirmeye kadar uçtan uca çalışan bir IIoT kestirimci bakım sistemi geliştirilmiş ve hem ML katmanı hem de MQTT iletişim katmanı ortak bir deneysel çerçevede analiz edilmiştir. Çalışmanın başlıca katkıları şunlardır:
 \begin{enumerate}
   \item \textbf{Uçtan Uca Konteynerleştirilmiş Mimari:} Eclipse Mosquitto, kayan pencereli Edge Gateway, üçlü ML çıkarım servisi, InfluxDB~2.x ve Grafana'dan oluşan tekrar üretilebilir bir Docker Compose yığını kurulmuştur.
-  \item \textbf{Sızıntısız Çoklu Veri Seti Değerlendirmesi:} Gerçek metro hava kompresörü verisi MetroPT-3~\cite{metropt3_uci,veloso2022metropt} üzerinde denetimsiz (Isolation Forest, Dense Autoencoder) ve denetimli (3 sınıflı LOFO XGBoost) modeller olay bazlı metriklerle karşılaştırılmış; NASA C-MAPSS FD001~\cite{saxena2008cmapss} üzerinde XGBoost, LSTM ve 1D-CNN ile RUL kıyaslaması yapılmıştır.
+  \item \textbf{Çoklu Veri Seti Değerlendirmesi:} Gerçek metro hava kompresörü verisi MetroPT-3~\cite{metropt3_uci,veloso2022metropt} üzerinde denetimsiz modeller (Isolation Forest, Dense Autoencoder) sızıntısız kronolojik ayrımla, denetimli 3 sınıflı XGBoost ise LOFO zaman bloklarıyla olay bazlı değerlendirilmiş; NASA C-MAPSS FD001~\cite{saxena2008cmapss} üzerinde XGBoost, LSTM ve 1D-CNN ile RUL kıyaslaması yapılmıştır.
   \item \textbf{Ağ--ML Etkileşiminin Sistematik Ölçümü:} Yalıtılmış \texttt{tc netem} test düzeneğinde temiz ağ QoS (E1), bozulmuş ağ gecikme/kayıp (E2), gerçek tünel/hücresel bağlantı kesintilerinin ML erken uyarısına etkisi (E3), kaynak kısıtlı cihaz tampon politikası (E3-B), Bulut/Uç/Uç+ bant genişliği (E4) ve TLS~8883 ek yükü (E5) ölçülmüştür.
   \item \textbf{Üretim Mimarisi Önerisi:} Veri-zamanı bütünlüğü ile gerçek zamanlı alarm gecikmesi arasındaki ikilem nicel olarak ortaya konmuş ve somut bir uç-bulut dağıtım önerisi sunulmuştur.
 \end{enumerate}
@@ -196,18 +196,18 @@ Ana deney ortamı MetroPT-3~\cite{metropt3_uci}, 1~Şubat--1~Eylül~2020 arasın
 
 Nedensel (causal) kayan pencereleme ($W=600$~sn, $S=60$~sn, en az 30 örnek, karar anı $t_{\text{end}}$) ile 7 analog sensörden beşer istatistik (ort., std, min, maks, son--ilk fark) ve 8 dijital sensörden aktiflik oranı çıkarılarak toplam \textbf{43 öznitelik} üretilmiştir. Toplam \textbf{252.709} geçerli pencerenin \textbf{247.267}'si normal (sınıf~0), arıza başlangıcından önceki 2 saatlik ufuktaki \textbf{480}'i arıza öncesi (sınıf~1) ve \textbf{4.962}'si arıza içi (sınıf~2) olarak etiketlenmiştir.
 
-\subsection{MetroPT-3 Modelleri, Zaman Bazlı Ayrım ve Metrikler}
-Veri sızıntısını önlemek için tüm ayrımlar kronolojiktir ve karıştırma (shuffle) yapılmamıştır:
+\subsection{MetroPT-3 Modelleri, Doğrulama Ayrımı ve Metrikler}
+Karıştırma (shuffle) yapılmamıştır; denetimsiz modeller ileri-zamanlı kronolojik ayrımla, denetimli XGBoost ise zaman bloklu LOFO çapraz doğrulamasıyla değerlendirilmiştir:
 \begin{itemize}
   \item \textbf{Isolation Forest (Denetimsiz):} Yalnızca Arıza~\#1 öncesi \textbf{93.086} normal pencereyle (\texttt{2020-04-17 21:59}'a kadar) eğitilmiştir (\texttt{StandardScaler}, 200 ağaç, \texttt{max\_samples=2048}). Skor $-\text{decision\_function}(x)$, eşik eğitim 99.\ yüzdeliğidir ($0{,}0772$). Test dönemi kalan \textbf{159.623} penceredir (107,07 normal gün, 4 arıza).
   \item \textbf{PyTorch Dense Autoencoder (Denetimsiz):} Aynı 93.086 normal pencerenin ilk \%90'ında eğitilip son \%10'unda erken durdurma ile doğrulanmıştır (en iyi doğrulama MSE: $0{,}573333$). Simetrik mimari $43 \to 32 \to 16 \to 8 \to 16 \to 32 \to 43$ (\texttt{LayerNorm}+\texttt{SiLU}, \texttt{AdamW}, $\text{lr}=10^{-3}$); 99.\ yüzdelik MSE eşiği $2{,}9566$'dır.
-  \item \textbf{XGBoost (3 Sınıflı Denetimli — LOFO):} Ardışık arızaların orta noktalarından bölünen 4 kesintisiz zaman bloğuyla \emph{Leave-One-Failure-Out} (LOFO) doğrulaması uygulanmıştır (252.709 OOF penceresi, 171,71 normal gün). Sınıf dengesizliği karekök ters-frekans ağırlığıyla dengelenmiş (\texttt{n\_estimators=220}, \texttt{max\_depth=4}, $\text{lr}=0{,}05$); risk skoru $P(\text{ön-arıza}) + P(\text{arıza içi})$ ve eşik $0{,}50$ alınmıştır.
+  \item \textbf{XGBoost (3 Sınıflı Denetimli — LOFO):} Ardışık arızaların orta noktalarından bölünen 4 kesintisiz zaman bloğuyla \emph{Leave-One-Failure-Out} (LOFO) doğrulaması uygulanmıştır (252.709 OOF penceresi, 171,71 normal gün). Sınıf dengesizliği karekök ters-frekans ağırlığıyla dengelenmiş (\texttt{n\_estimators=220}, \texttt{max\_depth=4}, $\text{lr}=0{,}05$); risk skoru $P(\text{ön-arıza}) + P(\text{arıza içi})$ ve eşik $0{,}50$ alınmıştır. Canlı servis için kaydedilen final ağırlık tüm arızalarla eğitildiğinden genelleme metrikleri yalnızca LOFO OOF'tan alınır.
 \end{itemize}
 
 Dengesiz zaman serilerinde doğruluk (accuracy) yanıltıcı olduğundan raporlanmamış; ardışık $k \ge 3$ alarm kuralıyla (i)~ön-arıza ve toplam olay yakalama, (ii)~erken uyarı süresi (\emph{lead time}, dk), (iii)~normal gün başına yanlış alarm olayı ve (iv)~pencere bazlı PR-AUC/F1 kullanılmıştır.
 
 \subsection{NASA C-MAPSS FD001 RUL Kestirimi}
-İkincil kıyaslama NASA C-MAPSS FD001~\cite{saxena2008cmapss} (100 eğitim, 100 test motoru; tek çalışma koşulu, tek bozulma modu) motor bazında ayrılmıştır: 80 eğitim (14.459 pencere) ve 20 doğrulama motoru (3.272 pencere). RUL hedefleri 125 döngüde kırpılmış, varyansı $<10^{-2}$ olan 7 sabit sensör ile 3 çalışma ayarı atılmış ve 14 bilgilendirici sensör yalnızca eğitim motorlarında $[0,1]$ aralığına MinMax ölçeklenmiştir. 30 döngülük pencerelerde üç model eğitilmiştir: 98 özet öznitelikli (14 sensör $\times$ ort., std, min, maks, son, fark, eğim) \textbf{XGBoost}, 2 katmanlı 64 birimli \textbf{LSTM} ve 3 evrişim katmanlı \textbf{1D-CNN}. Test motorlarının son penceresinde RMSE, MAE ve asimetrik NASA skoru hesaplanmıştır~\cite{saxena2008cmapss}:
+İkincil kıyaslama NASA C-MAPSS FD001~\cite{saxena2008cmapss} (100 eğitim, 100 test motoru; tek çalışma koşulu, tek bozulma modu) motor bazında ayrılmıştır: 80 eğitim (14.459 pencere) ve 20 doğrulama motoru (3.272 pencere). RUL hedefleri 125 döngüde kırpılmış, varyansı $<10^{-2}$ olan 7 sabit sensör ile 3 çalışma ayarı atılmış ve 14 bilgilendirici sensör yalnızca eğitim motorlarında $[0,1]$ aralığına MinMax ölçeklenmiştir. 30 döngülük pencerelerde üç model eğitilmiştir: 98 özet öznitelikli (14 sensör $\times$ ort., std, min, maks, son, fark, eğim) \textbf{XGBoost}, tek yönlü 2 katmanlı 64 birimli \textbf{LSTM} (son adım ve zamansal ortalama birleşimi, $2\times 64=128$ boyutlu başlık) ve 3 evrişim katmanlı \textbf{1D-CNN}. Test motorlarının son penceresinde RMSE, MAE ve asimetrik NASA skoru hesaplanmıştır~\cite{saxena2008cmapss}:
 \begin{equation}
   S_{\text{NASA}} = \sum_{i=1}^{N}
   \begin{cases}
@@ -226,8 +226,8 @@ Ağ deneyleri üretim yığınından yalıtılmış iki Docker konteyneriyle (\t
   \item \textbf{E1 (Temiz Ağ QoS 0/1/2):} Ham satır ($\approx$304~B) ve 43 öznitelikli pencere ($\approx$1.153~B) için 10, 100, 1000~msg/s hızlarında QoS~0/1/2 (3 tekrar).
   \item \textbf{E2 (Bozulmuş Ağ — \texttt{tc netem}):} 20~msg/s ham akışta 0~ms, 50$\pm$5~ms ve 200$\pm$20~ms (\%25 korelasyon) gecikme $\times$ \%0--\%20 kayıp $\times$ QoS~0/1/2 (45 koşul, 2 tekrar); teslim oranı, gecikme ve $\le$1~sn SLA ölçümü.
   \item \textbf{E3 (Ana Deney — Bağlantı Kesintileri):} 10~sn/satır hızında rastgele paket kayıpları TCP ile onarıldığından, QoS~0 ve QoS~1 ayrımı \emph{tam tünel/hücresel kopmalarda} ölçülür. MetroPT-3 Arıza~\#3'ün 12 saatlik kesintisiz dilimi (\texttt{2020-06-05 00:00}--\texttt{12:00}; 8~saat normal + 2~saat ön-arıza + 2~saat arıza içi; 4.359 satır, 710 pencere) \textbf{60$\times$ zaman sıkıştırma} (12~dk oynatma) ile 10 yalıtılmış Mosquitto portunda (\texttt{1890--1899}) bağımsız \texttt{tc htb + u32 + netem} kuyruklarıyla yürütülmüştür (bulut abonesi temiz \texttt{1884} portunda, 0 kopma). 30~sn, 2~dk, 5~dk ve 8~dk kesintiler 60$\times$ ölçeklenip sabit tohumla (\texttt{seed=42}) \%0, \%1, \%5, \%10, \%20 oranlarına dağıtılmıştır. QoS~0 (\texttt{clean\_session=True}, yapay tampon sınırı yok: \texttt{max\_queued=0}) ile QoS~1 (\texttt{clean\_session=False} + çevrimdışı kuyruk) hem \emph{veri-zamanı} hem \emph{alım-zamanı (gerçek zamanlı)} alarm metrikleriyle karşılaştırılmıştır.
-  \item \textbf{E3-B (Ek Senaryo — Kaynak Kısıtlı Cihaz):} 5~gün + 6~saatlik Arıza~\#3 dilimi (41.180 satır, 6.803 pencere) $\approx$1400$\times$ hızla (29,5~sn) oynatılmış, QoS~0 yayıncısına yapay 32 mesajlık \emph{tail-drop} tamponu uygulanmıştır. E3-B'deki kayıp, QoS'un TCP üzerindeki doğal özelliği \emph{değil}, cihaz tampon politikası ile hızlandırılmış oynatmanın birleşik etkisidir.
-  \item \textbf{E4 (Bant Genişliği):} Sürekli 10~sn örneklemede (QoS~0 ve 1) \emph{Bulut} (8.640 ham msg/gün), \emph{Uç} (1.440 öznitelik msg/gün) ve \emph{Uç+} (alarm + saatlik özet, 25,7~msg/gün) mimarileri karşılaştırılmıştır.
+  \item \textbf{E3-B (Ek Senaryo — Kaynak Kısıtlı Cihaz):} 5~gün + 6~saatlik Arıza~\#3 dilimi (41.180 satır, 6.803 pencere) 1.400~satır/sn hızla ($\approx$14.000$\times$ zaman sıkıştırma, 29,5~sn) oynatılmış, QoS~0 yayıncısına yapay 32 mesajlık \emph{tail-drop} tamponu uygulanmıştır. E3-B'deki kayıp, QoS'un TCP üzerindeki doğal özelliği \emph{değil}, cihaz tampon politikası ile hızlandırılmış oynatmanın birleşik etkisidir.
+  \item \textbf{E4 (Bant Genişliği):} Sürekli 10~sn örneklemede (QoS~0 ve 1) \emph{Bulut} (8.640 ham msg/gün), \emph{Uç} (1.440 öznitelik msg/gün) ve \emph{Uç+} (saatlik özet + P1 Autoencoder alarm oranından modellenmiş 25,7~msg/gün) mimarileri karşılaştırılmıştır.
   \item \textbf{E5 (TLS 8883):} Düz metin (1883) ile RSA-2048 TLS (8883) el sıkışma (20 tekrar) ve kararlı durum ek yükü (10/100/1000~msg/s, 3 tekrar) ölçülmüştür.
 \end{itemize}
 
@@ -262,7 +262,7 @@ XGBoost (3-Sınıf LOFO) & 1 / 4 & 3 / 4 & $-31$ & $+2$ & $-2$ & Kaçırdı & \t
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.62\textwidth]{metropt_anomaly_isolation_forest.png}
+\includegraphics[width=0.56\textwidth]{metropt_anomaly_isolation_forest.png}
 \caption{MetroPT-3 test döneminde Isolation Forest anomali skoru (üst) ve 4 hava kaçağı arızası etrafındaki yakınlaştırılmış görünümler (alt). Kırmızı noktalar ardışık $k \ge 3$ alarm pencerelerini, turuncu bantlar 2 saatlik ön-arıza ufkunu gösterir.}
 \label{fig:metropt_if}
 \end{figure*}
@@ -271,7 +271,7 @@ Denetimli \textbf{XGBoost (LOFO)} en düşük yanlış alarm hızını (0,693/g�
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=0.86\columnwidth]{metropt_anomaly_xgboost.png}
+\includegraphics[width=0.82\columnwidth]{metropt_anomaly_xgboost.png}
 \caption{XGBoost (3 sınıflı LOFO OOF) arıza risk olasılığı. Sağ alttaki yakınlaştırma, modelin önceki üç arızadan farklı imzaya sahip Arıza~\#4'te eşiği hiç aşamadığını göstermektedir.}
 \label{fig:metropt_xgb}
 \end{figure}
@@ -300,17 +300,17 @@ LSTM (2 katman) & \textbf{12,50} & \textbf{8,87} & 14,76 & 10,90 & 340,44 \\
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.60\textwidth]{cmapss_pred_vs_true.png}
+\includegraphics[width=0.55\textwidth]{cmapss_pred_vs_true.png}
 \caption{NASA C-MAPSS FD001 test setinde XGBoost, LSTM ve 1D-CNN için tahmin vs.\ gerçek RUL saçılımı (üst) ve gerçek RUL sırasına göre motor karşılaştırması (alt).}
 \label{fig:cmapss}
 \end{figure*}
 
 \subsection{Canlı Sistem ve Grafana İzleme Doğrulaması}
-Docker Compose yığını üzerinde Arıza~\#2 çevresi (\texttt{2020-05-29 18:00}--\texttt{2020-05-30 03:00}) 600$\times$ hız ve QoS~1 ile canlı oynatılmıştır (Şekil~\ref{fig:grafana}). Kompresörün normal açma-kapama döngüsü bozulup sürekli yükte kaldığında ve yağ sıcaklığı $\approx 76{,}2\,^\circ\text{C}$'ye çıktığında üç model de ardışık $k \ge 3$ alarmını tetiklemiştir (Isolation Forest \texttt{23:20}, Autoencoder \texttt{23:25}, XGBoost ön-arıza boyunca). Canlı akışta ortalama uçtan uca gecikme (\texttt{e2e\_ms}) 37,4~ms, uç-çıkarım gecikmesi (\texttt{edge\_to\_inference\_ms}) 18,7~ms ölçülmüştür.
+Docker Compose yığını üzerinde Arıza~\#2 çevresi (\texttt{2020-05-29 18:00}--\texttt{2020-05-30 03:00}) 600$\times$ hız ve QoS~1 ile canlı oynatılmıştır (Şekil~\ref{fig:grafana}). Kompresörün normal açma-kapama döngüsü bozulup sürekli yükte kaldığında ve yağ sıcaklığı $\approx 76{,}2\,^\circ\text{C}$'ye çıktığında üç model de ardışık $k \ge 3$ alarmını tetiklemiştir (Isolation Forest \texttt{23:20}, Autoencoder \texttt{23:25}, final XGBoost ön-arıza boyunca). Canlı servisin yüklediği final XGBoost tüm arızalarla (\#2 dahil) eğitildiğinden bu canlı alarm örneklem içidir (yalnızca hat doğrulaması amaçlıdır; dürüst LOFO sonucu Arıza~\#2 için $+2$~dk'dır), denetimsiz IF ve AE ise örneklem dışıdır. InfluxDB \texttt{latency} tablosundan ölçülen ($n=530$ pencere) p50/p95/p99 gecikmeleri \texttt{e2e\_ms} için 38,7 / 44,8 / 77,7~ms, \texttt{edge\_to\_inference\_ms} için 18,4 / 22,8 / 54,8~ms ve \texttt{inference\_compute\_ms} için 17,5 / 21,1 / 28,8~ms olmuştur.
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.64\textwidth]{grafana_dashboard.png}
+\includegraphics[width=0.57\textwidth]{grafana_dashboard.png}
 \caption{Arıza~\#2 (\texttt{2020-05-29 23:30}) geçişi sırasında canlı Grafana izleme panosu: alarm durumu (\textsf{ANOMALİ ALARMI}, 3/3 aktif model), kompresör basınç/akım ve yağ sıcaklığı imzaları, üç ML modelinin eşik aşımı, uçtan uca gecikme ve MQTT bant genişliği panelleri.}
 \label{fig:grafana}
 \end{figure*}
@@ -350,14 +350,14 @@ E2: 200ms / \%20 & 2 & 2079,6 & 3037,7 & 461,7 & \%9,2   \\
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.60\textwidth]{e2_netem_latency_delivery.png}
+\includegraphics[width=0.55\textwidth]{e2_netem_latency_delivery.png}
 \caption{Deney E2: \texttt{tc netem} gecikme (0, 50, 200~ms) ve paket kaybı (\%0--\%20) altında QoS~0/1/2 uçtan uca gecikmesi (üst) ve toplam teslim ile $\le$1~sn SLA oranı (alt).}
 \label{fig:e2}
 \end{figure*}
 
 E2'de TCP yeniden iletimi tüm koşullarda \%100 nihai teslim sağlasa da gerçek zamanlı $\le$1~sn SLA çökmüştür. 200~ms ($\pm$20~ms) gecikme ve \%20 kayıpta QoS~2 medyan 2.079,6~ms (p99: 3.037,7~ms) gecikmeyle \%9,2 SLA'ya düşerken (\%0 kayıpta bile yalnızca \%26,7), QoS~1 medyan 399,7~ms ve \%92,5 SLA ile QoS~0'dan (517,6~ms, \%85,8 SLA) daha iyi sonuç vermiştir. Benzer biçimde 50~ms / \%20 kayıpta QoS~1 medyanı 140,5~ms, QoS~0 ise 179,5~ms ölçülmüştür.
 
-\textbf{E3 (Ana Deney — Bağlantı Kesintileri) ve E3-B (Ek Senaryo):} Tablo~\ref{tab:e3} ve Şekil~\ref{fig:e3}, Arıza~\#3 12 saatlik kesintisiz dilimindeki bağlantı kopması sonuçlarını gösterir (tüm koşullarda normal dönemde yanlış alarm~0'dır). QoS~0'da 5--8~dk'lık kopmalarda keepalive dolup soket kapandığından satır teslimi \%1/\%5/\%10/\%20 kesintide \%98,97 / \%93,58 / \%87,54 / \%73,73'e, geçerli pencere oranı \%79,2'ye (562/710) inmiştir. Bu kayıp, \%10 kesintide Isolation Forest erken uyarısını 5,97'den 1,97~dk'ya indirip Autoencoder'ın ön-arıza uyarısını kaçırmasına ($-0{,}03$~dk veri zamanı, $-1{,}19$~dk gerçek zaman) yol açmış; \%20 kesintide Autoencoder arızayı 9,03~dk geç yakalamış ve XGBoost F1 skoru 0,9016'dan 0,8163'e gerilemiştir.
+\textbf{E3 (Ana Deney — Bağlantı Kesintileri) ve E3-B (Ek Senaryo):} Tablo~\ref{tab:e3} ve Şekil~\ref{fig:e3}, Arıza~\#3 12 saatlik kesintisiz dilimindeki bağlantı kopması sonuçlarını gösterir (tüm koşullarda normal dönemde yanlış alarm~0'dır). QoS~0'da 5--8~dk'lık kopmalarda keepalive dolup soket kapandığından satır teslimi \%1/\%5/\%10/\%20 kesintide \%98,97 / \%93,58 / \%87,54 / \%73,73'e, geçerli pencere oranı \%79,2'ye (562/710) inmiştir. Bu kayıp, \%10 kesintide Isolation Forest erken uyarısını 5,97'den 1,97~dk'ya indirip Autoencoder'ın ön-arıza uyarısını kaçırmasına ($-0{,}03$~dk veri zamanı, $-1{,}19$~dk gerçek zaman) yol açmış; \%20 kesintide Autoencoder uyarısı referansa göre 10,0~dk gecikerek arıza başlangıcından 9,03~dk sonra ($-9{,}03$~dk ofset) tetiklenmiştir. E3'te yalnızca veri kaybı duyarlılığı karşılaştırması için raporlanan örneklem içi final XGBoost'ta F1 0,9016'dan 0,8163'e gerilerken, dürüst LOFO değerlendirmesinde XGBoost Arıza~\#3'ü başlangıçtan 2~dk sonra ($-2$~dk, katman F1~$=0{,}0067$) yakalamıştır.
 
 \begin{table*}[!t]
 \centering
@@ -366,9 +366,9 @@ E2'de TCP yeniden iletimi tüm koşullarda \%100 nihai teslim sağlasa da gerçe
 \resizebox{0.96\textwidth}{!}{%
 \begin{tabular}{cccccccccc}
 \toprule
-\textbf{QoS} & \textbf{Kesinti} & \textbf{Kopma} & \textbf{Satır Teslimi} & \textbf{Geçerli Pencere} & \multicolumn{2}{c}{\textbf{IF Ofseti (dk)}} & \multicolumn{2}{c}{\textbf{AE Ofseti (dk)}} & \textbf{XGB Ofset (dk) / F1} \\
+\textbf{QoS} & \textbf{Kesinti} & \textbf{Kopma} & \textbf{Satır Teslimi} & \textbf{Geçerli Pencere} & \multicolumn{2}{c}{\textbf{IF Ofseti (dk)}} & \multicolumn{2}{c}{\textbf{AE Ofseti (dk)}} & \textbf{XGB$^\dagger$ (Örn.\ İçi) Ofset / F1} \\
 \cmidrule(lr){6-7}\cmidrule(lr){8-9}
- & \textbf{(\%)} & \textbf{Sayısı} & \textbf{(\%)} & \textbf{(n / 710)} & \textbf{Veri-Z.} & \textbf{Gerçek-Z.} & \textbf{Veri-Z.} & \textbf{Gerçek-Z.} & \textbf{(Veri-Z. / Gerçek-Z.)} \\
+ & \textbf{(\%)} & \textbf{Sayısı} & \textbf{(\%)} & \textbf{(n / 710)} & \textbf{Veri-Z.} & \textbf{Gerçek-Z.} & \textbf{Veri-Z.} & \textbf{Gerçek-Z.} & \textbf{(Veri-Z. / Gerçek-Z., dk)} \\
 \midrule
 0 & 0  & 0  & 100,00 & 710 (100,0\%) & $+5{,}97$ & $+5{,}97$ & $+0{,}97$ & $+0{,}97$ & $+117{,}97$ / $+117{,}97$ (0,9016) \\
 0 & 1  & 1  & 98,97  & 703 (99,0\%)  & $+5{,}97$ & $+5{,}97$ & $+0{,}97$ & $+0{,}97$ & $+117{,}97$ / $+117{,}97$ (0,9016) \\
@@ -382,22 +382,23 @@ E2'de TCP yeniden iletimi tüm koşullarda \%100 nihai teslim sağlasa da gerçe
 1 & 10 & 16 & 100,00 & 710 (100,0\%) & $+5{,}97$ & $+3{,}98$ & $+0{,}97$ & $+0{,}97$ & $+117{,}97$ / $+117{,}97$ (0,9016) \\
 1 & 20 & 30 & 100,00 & 710 (100,0\%) & $+5{,}97$ & $+0{,}76$ & $+0{,}97$ & $+0{,}73$ & $+117{,}97$ / $+117{,}97$ (0,9016) \\
 \bottomrule
+\multicolumn{10}{l}{\scriptsize $^\dagger$Örneklem içi (yalnızca karşılaştırma amaçlı): tüm arızalarla (\#3 dahil) eğitilmiş final modeldir, genelleme performansı değildir (dürüst LOFO \#3 ofseti: $-2$~dk, F1~$=0{,}0067$).}
 \end{tabular}%
 }
 \end{table*}
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.64\textwidth]{e3_loss_ml_impact.png}
-\caption{Ana Deney E3: Bağlantı kesintilerinde satır/pencere teslimi (sol üst), denetimsiz modellerde veri-zamanı ve gerçek-zamanlı uyarı ofseti (sağ üst), XGBoost erken uyarı ve F1 değişimi (sol alt) ve QoS~1 çevrimdışı kuyruğunun alım-zamanı alarm gecikmesi (sağ alt).}
+\includegraphics[width=0.55\textwidth]{e3_loss_ml_impact.png}
+\caption{Ana Deney E3: Bağlantı kesintilerinde satır/pencere teslimi (sol üst), denetimsiz modellerde veri-zamanı ve gerçek-zamanlı uyarı ofseti (sağ üst), örneklem içi final XGBoost erken uyarı ve F1 değişimi (sol alt) ve QoS~1 çevrimdışı kuyruğunun alım-zamanı alarm gecikmesi (sağ alt).}
 \label{fig:e3}
 \end{figure*}
 
 Kalıcı oturumlu \textbf{QoS~1} (\texttt{clean\_session=False}), 1--30 keepalive kopmasına karşın tüm yeniden bağlanmalarda \texttt{session\_present=True} ile oturumu korumuş ve 4.359/4.359 (\%100,0) satır ile 710/710 pencereyi eksiksiz kurtarmıştır. Veri-zamanında tüm modellerin F1 ve erken uyarıları sıfır kayıpla korunurken, \emph{alım-zamanında (gerçek zamanlı)} çevrimdışı kuyruk gecikmesi Isolation Forest erken uyarısını \%10 kesintide 3,98~dk'ya (1,99~dk gecikme), \%20'de 0,76~dk'ya (5,20~dk gecikme) daraltmış; en yüksek satır gecikmesi 5,56--10,76 veri-dk ölçülmüştür.
 
-Ek senaryo \textbf{E3-B}'de (32 mesajlık tail-drop tampon + $\approx$1400$\times$ oynatma, 41.180 satır) QoS~0 teslim oranı \%5 / \%10 / \%20 \texttt{netem} kaybında \%69,26 / \%32,08 / \%12,09'a düşmüş; \%10 ve \%20'de Isolation Forest ile Autoencoder ön-arıza uyarısını kaçırmış ($-10{,}08$ ve $-234{,}08$~dk) ve \%10 kayıpta günlük yanlış alarmlar $\approx 1{,}9$--$2{,}3\times$ artmıştır (IF: $1{,}822 \to 3{,}538$, AE: $0{,}911 \to 2{,}123$). QoS~1 ise geri basınçla 41.180 satırın tamamını kayıpsız iletmiş, aktarım süresi 29,45~sn'den 254,59~sn'ye uzamıştır.
+Ek senaryo \textbf{E3-B}'de (32 mesajlık tail-drop tampon + 1.400~satır/sn [$\approx$14.000$\times$ zaman sıkıştırma], 41.180 satır) QoS~0 teslim oranı \%5 / \%10 / \%20 \texttt{netem} kaybında \%69,26 / \%32,08 / \%12,09'a düşmüş; \%10 ve \%20'de Isolation Forest ile Autoencoder ön-arıza uyarısını kaçırmış ($-10{,}08$ ve $-234{,}08$~dk) ve \%10 kayıpta günlük yanlış alarmlar $\approx 1{,}9$--$2{,}3\times$ artmıştır (IF: $1{,}822 \to 3{,}538$, AE: $0{,}911 \to 2{,}123$). QoS~1 ise geri basınçla 41.180 satırın tamamını kayıpsız iletmiş, aktarım süresi 29,45~sn'den 254,59~sn'ye uzamıştır.
 
-\textbf{E4 (Bant Genişliği) ve E5 (TLS):} Tablo~\ref{tab:e4_e5} ve Şekil~\ref{fig:e4}, E4 ve E5 ölçümlerini sunar. Sürekli 10~sn örneklemede (QoS~1), ham veriyi buluta göndermek günde 4.069,0~KB tel trafiği (100 trenlik filoda 11,642~GB/ay) üretir. Uçta öznitelik çıkarımı (\emph{Uç}) trafiği 1.932,6~KB/gün'e (\textbf{-\%52,51}), uçta çıkarım (\emph{Uç+}, alarm + saatlik özet) ise 15,41~KB/gün'e (\textbf{-\%99,62}; 100 trende 0,044~GB/ay, $\approx 264\times$ azalma) indirir. QoS~0 değerleri de aynı tasarrufu doğrular (Bulut 4.011,0~KB, Uç 1.918,6~KB [-\%52,17], Uç+ 15,23~KB [-\%99,62]).
+\textbf{E4 (Bant Genişliği) ve E5 (TLS):} Tablo~\ref{tab:e4_e5} ve Şekil~\ref{fig:e4}, E4 ve E5 sonuçlarını sunar. Sürekli 10~sn örneklemede (QoS~1), ham veriyi buluta göndermek günde 4.069,0~KB tel trafiği (100 trenlik filoda 11,642~GB/ay) üretir. Uçta öznitelik çıkarımı (\emph{Uç}) trafiği 1.932,6~KB/gün'e (\textbf{-\%52,51}), uçta çıkarım (\emph{Uç+}; 24 saatlik özet + Autoencoder alarm oranından modellenmiş 1,7 alarm mesajı, toplam 25,7~msg/gün) ise 15,41~KB/gün'e (\textbf{-\%99,62}; 100 trende 0,044~GB/ay, $\approx 264\times$ azalma) indirir. QoS~0 değerleri de aynı tasarrufu doğrular (Bulut 4.011,0~KB, Uç 1.918,6~KB [-\%52,17], Uç+ 15,23~KB [-\%99,62]).
 
 \begin{table}[!t]
 \centering
@@ -412,7 +413,7 @@ Ek senaryo \textbf{E3-B}'de (32 mesajlık tail-drop tampon + $\approx$1400$\time
 \midrule
 Bulut (Ham)     & 8.640 & 2.953,7 & 4.069,0 (Ref.)      & 11,642 GB \\
 Uç (Öznitelik)  & 1.440 & 1.746,1 & 1.932,6 (-\%52,5)   & 5,529 GB \\
-\textbf{Uç+ (Alarm+Öz.)} & \textbf{25,7} & \textbf{12,1} & \textbf{15,4 (-\%99,62)} & \textbf{0,044 GB} \\
+\textbf{Uç+ (Model.*)} & \textbf{25,7*} & \textbf{12,1} & \textbf{15,4 (-\%99,62)} & \textbf{0,044 GB} \\
 \midrule
 \multicolumn{5}{c}{\textbf{(b) E5 — Düz Metin (1883) vs RSA-2048 TLS (8883)}} \\
 \midrule
@@ -421,20 +422,21 @@ Uç (Öznitelik)  & 1.440 & 1.746,1 & 1.932,6 (-\%52,5)   & 5,529 GB \\
 El Sıkışma (20$\times$) & 1883/TLS & 2,28/48,59 & 519,4/6.452,2 B & 21,4$\times$/12,4$\times$ \\
 100 msg/s QoS 0 & 1883/TLS & 0,76/1,01 & 941,3/981,2 B & +0,25 ms/+\%4,2 \\
 100 msg/s QoS 1 & 1883/TLS & 0,93/1,06 & 954,2/1.038,2 B & +0,13 ms/+\%8,8 \\
-1000 msg/s QoS 1 & 1883/TLS & 0,68/0,67 & 955,6/1.038,9 B & -0,01 ms/+\%8,7 \\
+1000 msg/s QoS 1 & 1883/TLS & 0,685/0,669 & 955,6/1.038,9 B & $-$0,016 ms/+\%8,7 \\
 \bottomrule
+\multicolumn{5}{l}{\scriptsize *Uç+ mesaj sayısı, saatlik özet (24/gün) + AE alarm oranından modellenmiştir.}
 \end{tabular}%
 }
 \end{table}
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=0.92\columnwidth]{e4_edge_vs_cloud_bandwidth.png}
+\includegraphics[width=0.82\columnwidth]{e4_edge_vs_cloud_bandwidth.png}
 \caption{Deney E4: Tek kompresör günlük MQTT/tel trafiği (sol) ve 100 trenlik metro filosunda 30 günlük toplam tel trafiği karşılaştırması (sağ).}
 \label{fig:e4}
 \end{figure}
 
-Deney E5'te RSA-2048 TLS el sıkışması bağlantı kurulumunu 2,28~ms'den 48,59~ms'ye (21,4$\times$) ve kurulum trafiğini 519,4~B'den 6.452,2~B'ye (12,4$\times$) çıkarmıştır. Ancak kalıcı oturumda (100~msg/s) mesaj başına toplam tel baytı artışı QoS~0'da +\%4,2, QoS~1'de +\%8,8 ile sınırlı kalmış; 1000~msg/s QoS~1'de medyan gecikme farkı ihmal edilebilir düzeyde (0,68 vs.\ 0,67~ms) ölçülmüştür.
+Deney E5'te RSA-2048 TLS el sıkışması bağlantı kurulumunu 2,28~ms'den 48,59~ms'ye (21,4$\times$) ve kurulum trafiğini 519,4~B'den 6.452,2~B'ye (12,4$\times$) çıkarmıştır. Ancak kalıcı oturumda (100~msg/s) mesaj başına toplam tel baytı artışı QoS~0'da +\%4,2, QoS~1'de +\%8,8 ile sınırlı kalmış; 1000~msg/s QoS~1'de medyan gecikme farkı ihmal edilebilir düzeyde (0,685 vs.\ 0,669~ms; $-$0,016~ms) ölçülmüştür.
 
 % ==========================================================================
 \section{Tartışma}
@@ -443,10 +445,10 @@ Deney E5'te RSA-2048 TLS el sıkışması bağlantı kurulumunu 2,28~ms'den 48,5
 \subsection{Görülmeyen Arıza Tipi ve Denetimli--Denetimsiz Dengesi}
 MetroPT-3 sonuçlarının en çarpıcı bulgusu, denetimli 3 sınıflı LOFO XGBoost'un Arıza~\#4'ü tamamen kaçırmasıdır (F1~$=0{,}0$, PR-AUC~$=0{,}0072$). Ağaç modeli ilk üç arızadaki baskın dijital imza olan \texttt{DV\_eletric\_active\_ratio} (9.973,7) ve \texttt{Towers\_active\_ratio} (1.214,0) örüntülerine aşırı uyum sağlamış; farklı sinyal profiliyle gelişen Arıza~\#4'te eşiği geçememiştir. Yalnızca normal işletme dağılımını öğrenen Isolation Forest ve Dense Autoencoder ise arıza tipini önceden bilmeden sapmayı yakalamıştır. Endüstriyel uygulamalarda en güvenli yaklaşım, yeni arızalar için denetimsiz bir birincil dedektörü bilinen arıza sınıfları için denetimli bir sınıflandırıcıyla birleştirmektir.
 
-\subsection{Yanlış Alarm, Erken Uyarı ve İstatistiksel Sınırlılık}
+\subsection{Yanlış Alarm, Erken Uyarı ve Metodolojik Sınırlılıklar}
 Isolation Forest 4/4 ön-arıza yakalama (6--113~dk erken uyarı) karşılığında günde 1,326 yanlış alarm üretirken, Autoencoder yanlış alarmları günde 0,813'e indirmiş ancak Arıza~\#4'te ön-arıza ufkunu kaçırarak arıza içinde alarm vermiştir. Ardışık $k \ge 3$ filtresi tekil sıçramaları bastırsa da, 2 saatlik ön-arıza diliminin tüm pencerelerdeki payı yalnızca \%0,31 (480 / 154.661) olduğundan pencere bazlı kesinlik ve ön-arıza PR-AUC doğal olarak düşüktür. Dolayısıyla model seçimi operatörün günlük yanlış alarm bütçesi ile gereken asgari erken uyarı süresine göre yapılmalıdır.
 
-Önemli bir istatistiksel sınırlılık olarak, MetroPT-3 veri seti 7 ayda yalnızca \textbf{4 belgelenmiş hava kaçağı arızası} içerir. Bu küçük olay sayısı, modeller arası farklara dar güven aralıkları kurmak için yetersizdir; LOFO katmanları arasındaki geniş PR-AUC salınımı (0,0072--0,6143) bu sınırlılığı açıkça gösterir.
+Önemli metodolojik sınırlılıklar olarak: (i)~MetroPT-3 veri seti 7 ayda yalnızca \textbf{4 belgelenmiş hava kaçağı arızası} içerdiğinden modeller arası farklara dar güven aralıkları kurulamaz (LOFO katmanları arasındaki 0,0072--0,6143 PR-AUC salınımı bunu gösterir); (ii)~denetimsiz modeller ileri-zamanlı kronolojik ayrımla değerlendirilirken, XGBoost LOFO şeması erken bir arızayı test ederken sonraki bloklardaki (gelecekteki) arızaları eğitimde görebilmekte ve blok sınırlarında kayan pencere örtüşmesini temizleyen bir \emph{purge} boşluğu uygulanmamaktadır.
 
 \subsection{MQTT QoS Seçimi, E3 vs.\ E3-B Ayrımı ve Uç İşleme}
 Ağ deneyleri üç somut mühendislik sonucu ortaya koymaktadır:
@@ -459,7 +461,7 @@ Ağ deneyleri üç somut mühendislik sonucu ortaya koymaktadır:
 % ==========================================================================
 \section{Sonuç ve Gelecek Çalışmalar}
 % ==========================================================================
-Bu çalışmada MetroPT-3 ve NASA C-MAPSS FD001 üzerinde uçtan uca bir IIoT kestirimci bakım sistemi geliştirilmiş; ML tahmin performansı ile MQTT iletişim katmanı (QoS, \texttt{netem} kayıp/gecikme, tünel kesintileri, uç-bulut bant genişliği ve TLS) nicel olarak analiz edilmiştir. Ölçülen koşullarda \emph{Uç+ çıkarım + kalıcı oturumlu MQTT QoS~1 + uzun ömürlü TLS~8883} mimarisinin \%99,62 bant tasarrufu, $<\%9$ TLS ek yükü ve kesintilerde kayıpsız alarm geçmişi sunduğu gösterilmiştir.
+Bu çalışmada MetroPT-3 ve NASA C-MAPSS FD001 üzerinde uçtan uca bir IIoT kestirimci bakım sistemi geliştirilmiş; ML tahmin performansı ile MQTT iletişim katmanı (QoS, \texttt{netem} kayıp/gecikme, tünel kesintileri, uç-bulut bant genişliği ve TLS) nicel olarak analiz edilmiştir. Ölçülen koşullarda \emph{Uç+ çıkarım + kalıcı oturumlu MQTT QoS~1 + uzun ömürlü TLS~8883} mimarisinin \%99,62 bant tasarrufu, $<\%9$ TLS ek yükü ve kesintilerde kayıpsız alarm geçmişi sunduğu gösterilmiştir; ancak buluta giden QoS~1 tesliminde çevrimdışı kuyruklama nedeniyle gerçek zamanlı alarmın 5,20~dk'ya kadar gecikebildiği, dolayısıyla anlık acil uyarıların doğrudan uç düğümde üretilmesi gerektiği ortaya konmuştur.
 
 Gelecek çalışmalarda üç ana doğrultu hedeflenmektedir:
 \begin{itemize}

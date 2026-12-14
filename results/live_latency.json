@@ -1,0 +1,75 @@
+{
+  "source": "InfluxDB bucket=sensors measurement=latency",
+  "queried_at_utc": "2026-12-14T10:17:44.782495+00:00",
+  "demo_failure2_run": {
+    "wall_start_utc": "2026-12-14T09:54:52.918133+00:00",
+    "wall_end_utc": "2026-12-14T09:55:45.347031+00:00",
+    "data_ts_start": "2020-05-29T18:10:03",
+    "data_ts_end": "2020-05-30T02:59:03",
+    "n": 530,
+    "metrics": {
+      "e2e_ms": {
+        "n": 530,
+        "mean_ms": 39.869,
+        "p50_ms": 38.68,
+        "p95_ms": 44.782,
+        "p99_ms": 77.706,
+        "min_ms": 12.377,
+        "max_ms": 508.912
+      },
+      "edge_to_inference_ms": {
+        "n": 530,
+        "mean_ms": 20.938,
+        "p50_ms": 18.373,
+        "p95_ms": 22.752,
+        "p99_ms": 54.836,
+        "min_ms": 7.417,
+        "max_ms": 407.803
+      },
+      "inference_compute_ms": {
+        "n": 530,
+        "mean_ms": 17.946,
+        "p50_ms": 17.472,
+        "p95_ms": 21.125,
+        "p99_ms": 28.766,
+        "min_ms": 7.107,
+        "max_ms": 386.618
+      }
+    }
+  },
+  "all_records": {
+    "wall_start_utc": "2026-12-14T08:16:05.476578+00:00",
+    "wall_end_utc": "2026-12-14T09:55:45.347031+00:00",
+    "n_runs": 2,
+    "n": 2331,
+    "metrics": {
+      "e2e_ms": {
+        "n": 2331,
+        "mean_ms": 45.95,
+        "p50_ms": 38.478,
+        "p95_ms": 43.586,
+        "p99_ms": 61.734,
+        "min_ms": 8.582,
+        "max_ms": 2062.282
+      },
+      "edge_to_inference_ms": {
+        "n": 2331,
+        "mean_ms": 18.558,
+        "p50_ms": 18.33,
+        "p95_ms": 21.497,
+        "p99_ms": 32.406,
+        "min_ms": 6.528,
+        "max_ms": 407.803
+      },
+      "inference_compute_ms": {
+        "n": 2331,
+        "mean_ms": 17.092,
+        "p50_ms": 17.421,
+        "p95_ms": 20.354,
+        "p99_ms": 25.531,
+        "min_ms": 6.18,
+        "max_ms": 386.618
+      }
+    }
+  }
+}
