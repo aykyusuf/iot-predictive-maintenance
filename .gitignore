@@ -25,3 +25,8 @@ report/*.log
 report/*.out
 report/*.bbl
 report/*.blg
+
+# Çalışma notları (repoya dahil değil)
+docs/agy-*
+docs/brief-*
+docs/research-*
