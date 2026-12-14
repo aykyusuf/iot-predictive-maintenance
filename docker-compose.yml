@@ -1,0 +1,154 @@
+# IoT ile Kestirimci Bakım — Yerel Docker Stack
+# Servisler: Mosquitto (MQTT) + InfluxDB 2.x (Zaman Serisi VT) + Grafana (Görselleştirme)
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: pdm-mosquitto
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./infra/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
+    healthcheck:
+      # Broker'a yerel test mesajı yayınlayarak 1883 portunun yanıt verdiğini doğrular
+      test: ["CMD", "mosquitto_pub", "-h", "127.0.0.1", "-p", "1883", "-t", "health/check", "-m", "ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+  influxdb:
+    image: influxdb:2.7
+    container_name: pdm-influxdb
+    restart: unless-stopped
+    ports:
+      - "8086:8086"
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: ${INFLUXDB_USERNAME:-admin}
+      DOCKER_INFLUXDB_INIT_PASSWORD: ${INFLUXDB_PASSWORD:-adminpassword123}
+      DOCKER_INFLUXDB_INIT_ORG: ${INFLUXDB_ORG:-pdm}
+      DOCKER_INFLUXDB_INIT_BUCKET: ${INFLUXDB_BUCKET:-sensors}
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${INFLUXDB_TOKEN}
+    volumes:
+      - influxdb_data:/var/lib/influxdb2
+      - influxdb_config:/etc/influxdb2
+    healthcheck:
+      test: ["CMD", "influx", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: pdm-grafana
+    restart: unless-stopped
+    depends_on:
+      influxdb:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      # Provisioned datasource YAML içinde kullanılan ortam değişkenleri
+      INFLUXDB_ORG: ${INFLUXDB_ORG:-pdm}
+      INFLUXDB_BUCKET: ${INFLUXDB_BUCKET:-sensors}
+      INFLUXDB_TOKEN: ${INFLUXDB_TOKEN}
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:3000/api/health || wget -qO- http://localhost:3000/api/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  edge:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pdm-services:latest
+    container_name: pdm-edge
+    restart: unless-stopped
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+    command: ["python", "-m", "pdm.services.edge_gateway"]
+    environment:
+      MQTT_BROKER: mosquitto
+      MQTT_PORT: "1883"
+      MQTT_QOS: ${MQTT_QOS:-1}
+      WINDOW_SECONDS: ${WINDOW_SECONDS:-600}
+      STRIDE_SECONDS: ${STRIDE_SECONDS:-60}
+      MIN_SAMPLES: ${MIN_SAMPLES:-30}
+      STATS_INTERVAL: ${STATS_INTERVAL:-10}
+
+  inference:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pdm-services:latest
+    container_name: pdm-inference
+    restart: unless-stopped
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+      influxdb:
+        condition: service_healthy
+      edge:
+        condition: service_started
+    command: ["python", "-m", "pdm.services.inference_service"]
+    environment:
+      MQTT_BROKER: mosquitto
+      MQTT_PORT: "1883"
+      MQTT_QOS: ${MQTT_QOS:-1}
+      INFLUXDB_URL: http://influxdb:8086
+      INFLUXDB_ORG: ${INFLUXDB_ORG:-pdm}
+      INFLUXDB_BUCKET: ${INFLUXDB_BUCKET:-sensors}
+      INFLUXDB_TOKEN: ${INFLUXDB_TOKEN}
+      MODELS_DIR: /app/models/metropt
+      SENSOR_DOWNSAMPLE: ${SENSOR_DOWNSAMPLE:-6}
+    volumes:
+      - ./models:/app/models:ro
+
+  sim:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pdm-services:latest
+    container_name: pdm-sim
+    profiles: ["demo"]
+    restart: "no"
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+      edge:
+        condition: service_started
+      inference:
+        condition: service_started
+    command: ["python", "-m", "pdm.services.sensor_sim"]
+    environment:
+      MQTT_BROKER: mosquitto
+      MQTT_PORT: "1883"
+      SIM_CSV_PATH: /app/data/raw/metropt3/MetroPT3(AirCompressor).csv
+      SIM_SPEED: ${SIM_SPEED:-600}
+      SIM_START: ${SIM_START:-2020-05-29 20:00:00}
+      SIM_END: ${SIM_END:-}
+      SIM_QOS: ${SIM_QOS:-1}
+      SIM_MAX_GAP_SLEEP: ${SIM_MAX_GAP_SLEEP:-2.0}
+    volumes:
+      - ./data:/app/data:ro
+
+volumes:
+  mosquitto_data:
+  mosquitto_log:
+  influxdb_data:
+  influxdb_config:
+  grafana_data:

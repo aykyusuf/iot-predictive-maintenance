@@ -1,0 +1,11 @@
+# Docker derleme bağlamını hafif tutmak için büyük veri/model/venv dizinlerini dışla
+# Not: data/ ve models/ çalışma zamanında volume olarak bağlanır.
+.venv/
+.git/
+__pycache__/
+*.pyc
+data/
+models/
+results/
+docs/
+*.log

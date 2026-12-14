@@ -1,0 +1,18 @@
+# Grafana InfluxDB 2.x (Flux) veri kaynağı otomatik yapılandırması
+apiVersion: 1
+
+datasources:
+  - name: InfluxDB-Sensors
+    type: influxdb
+    uid: influxdb-sensors
+    access: proxy
+    url: http://influxdb:8086
+    isDefault: true
+    editable: true
+    jsonData:
+      version: Flux
+      organization: ${INFLUXDB_ORG}
+      defaultBucket: ${INFLUXDB_BUCKET}
+      tlsSkipVerify: true
+    secureJsonData:
+      token: ${INFLUXDB_TOKEN}

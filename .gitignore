@@ -1,0 +1,27 @@
+# Python sanal ortamı ve önbellek dosyaları
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Ham veri setleri (scripts/download_data.py ile yeniden indirilebilir)
+data/raw/
+
+# Gizli ortam değişkenleri (.env.example referans olarak tutulur)
+.env
+
+# macOS sistem dosyaları
+.DS_Store
+
+# Yeniden üretilebilir önbellek ve deney artıkları
+data/processed/
+experiments/certs/*.key
+experiments/certs/*.crt
+report/*.aux
+report/*.log
+report/*.out
+report/*.bbl
+report/*.blg

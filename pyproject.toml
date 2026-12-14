@@ -1,0 +1,25 @@
+[project]
+name = "iot-predictive-maintenance"
+version = "0.1.0"
+description = "IoT ile Kestirimci Bakım (Predictive Maintenance) — MetroPT-3 & NASA C-MAPSS"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pandas",
+    "numpy",
+    "scikit-learn",
+    "xgboost",
+    "torch",
+    "matplotlib",
+    "seaborn",
+    "paho-mqtt>=2.0.0",
+    "influxdb-client",
+    "pyyaml",
+    "tqdm",
+    "requests",
+    "jupyter",
+    "pyarrow>=26.0.1",
+]
+
+[tool.uv]
+package = false

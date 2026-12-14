@@ -1,0 +1,82 @@
+{
+  "dataset": "NASA C-MAPSS FD001",
+  "rul_cap": 125,
+  "window_size": 30,
+  "train_engines": 80,
+  "val_engines": 20,
+  "test_engines": 100,
+  "train_windows": 14459,
+  "val_windows": 3272,
+  "kept_sensors": [
+    "s2",
+    "s3",
+    "s4",
+    "s7",
+    "s8",
+    "s9",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s17",
+    "s20",
+    "s21"
+  ],
+  "dropped_columns": [
+    "op1",
+    "op2",
+    "op3",
+    "s1",
+    "s5",
+    "s6",
+    "s10",
+    "s16",
+    "s18",
+    "s19"
+  ],
+  "models": {
+    "xgboost": {
+      "val": {
+        "rmse": 12.7498,
+        "mae": 9.3673,
+        "nasa_score": 11541.82
+      },
+      "test": {
+        "rmse": 13.5754,
+        "mae": 10.3055,
+        "nasa_score": 265.12
+      },
+      "best_iteration": 181,
+      "tabular_feature_count": 98
+    },
+    "lstm": {
+      "val": {
+        "rmse": 12.4975,
+        "mae": 8.8669,
+        "nasa_score": 10876.91
+      },
+      "test": {
+        "rmse": 14.7594,
+        "mae": 10.8964,
+        "nasa_score": 340.44
+      },
+      "best_epoch": 24,
+      "device": "mps"
+    },
+    "cnn1d": {
+      "val": {
+        "rmse": 15.8132,
+        "mae": 11.4944,
+        "nasa_score": 25446.41
+      },
+      "test": {
+        "rmse": 18.2493,
+        "mae": 13.822,
+        "nasa_score": 702.26
+      },
+      "best_epoch": 5,
+      "device": "mps"
+    }
+  }
+}

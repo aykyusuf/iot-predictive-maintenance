@@ -1,0 +1,17 @@
+# Ağ deneyleri (P3) istemci/ölçüm konteyneri
+# Mevcut pdm-services:latest imajını temel alarak iproute2 (tc netem), tcpdump ve openssl ekler.
+FROM pdm-services:latest
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+       iproute2 \
+       tcpdump \
+       openssl \
+       iputils-ping \
+       procps \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Deney betikleri compose volume ile /app/experiments altına bağlanır
+CMD ["sleep", "infinity"]

@@ -1,0 +1,15 @@
+# Grafana pano (dashboard) otomatik yükleme yapılandırması
+apiVersion: 1
+
+providers:
+  - name: "PdM Dashboards"
+    orgId: 1
+    folder: "Kestirimci Bakım"
+    folderUid: "pdm-folder"
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    allowUiUpdates: true
+    options:
+      path: /etc/grafana/provisioning/dashboards
+      foldersFromFilesStructure: false

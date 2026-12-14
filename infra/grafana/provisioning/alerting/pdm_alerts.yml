@@ -1,0 +1,93 @@
+# Grafana Unified Alerting — MetroPT-3 Anomali Alarm Kuralı
+apiVersion: 1
+
+groups:
+  - orgId: 1
+    name: "MetroPT-3 Anomali Alarmları"
+    folder: "Kestirimci Bakım"
+    interval: 10s
+    rules:
+      - uid: "pdm-compressor-anomaly-alert"
+        title: "MetroPT-3 Kompresör Anomali Alarmı"
+        condition: "C"
+        data:
+          - refId: "A"
+            relativeTimeRange:
+              from: 120
+              to: 0
+            datasourceUid: "influxdb-sensors"
+            model:
+              datasource:
+                type: "influxdb"
+                uid: "influxdb-sensors"
+              query: |
+                from(bucket: "sensors")
+                  |> range(start: -2m)
+                  |> filter(fn: (r) => r._measurement == "scores")
+                  |> filter(fn: (r) => r._field == "alarm_active")
+                  |> last()
+              refId: "A"
+          - refId: "B"
+            relativeTimeRange:
+              from: 120
+              to: 0
+            datasourceUid: "__expr__"
+            model:
+              conditions:
+                - evaluator:
+                    params: []
+                    type: "gt"
+                  operator:
+                    type: "and"
+                  query:
+                    params:
+                      - "B"
+                  reducer:
+                    params: []
+                    type: "last"
+                  type: "query"
+              datasource:
+                type: "__expr__"
+                uid: "__expr__"
+              expression: "A"
+              reducer: "last"
+              refId: "B"
+              settings:
+                mode: "dropNN"
+              type: "reduce"
+          - refId: "C"
+            relativeTimeRange:
+              from: 120
+              to: 0
+            datasourceUid: "__expr__"
+            model:
+              conditions:
+                - evaluator:
+                    params:
+                      - 0
+                    type: "gt"
+                  operator:
+                    type: "and"
+                  query:
+                    params:
+                      - "C"
+                  reducer:
+                    params: []
+                    type: "last"
+                  type: "query"
+              datasource:
+                type: "__expr__"
+                uid: "__expr__"
+              expression: "B"
+              refId: "C"
+              type: "threshold"
+        noDataState: "OK"
+        execErrState: "OK"
+        for: 0s
+        annotations:
+          summary: "MetroPT-3 kompresörde ardışık anomali alarmı tespit edildi"
+          description: "IsolationForest, Autoencoder veya XGBoost modellerinden en az biri ardışık k>=3 pencere boyunca eşik değerini aştı."
+        labels:
+          device: "compressor1"
+          severity: "critical"
+          pipeline: "metropt3"

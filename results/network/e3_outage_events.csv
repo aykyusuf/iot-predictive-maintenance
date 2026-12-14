@@ -1,0 +1,535 @@
+qos,outage_pct,event_type,wall_s,data_min,detail
+0,1,outage_start,161.603,161.6,dur_data_s=30.0
+0,1,outage_end,162.091,162.09,dur_data_s=30.0
+0,1,outage_start,183.858,183.86,dur_data_s=30.0
+0,1,outage_end,184.589,184.59,dur_data_s=30.0
+0,1,outage_start,254.076,254.08,dur_data_s=300.0
+0,1,mqtt_disconnect,256.27,256.27,Keep alive timeout
+0,1,outage_end,259.071,259.07,dur_data_s=300.0
+0,1,mqtt_reconnect,261.441,261.44,"rc=Success,session_present=False"
+0,1,outage_start,552.175,552.17,dur_data_s=30.0
+0,1,outage_end,552.678,552.68,dur_data_s=30.0
+0,1,outage_start,651.447,651.45,dur_data_s=30.0
+0,1,outage_end,651.948,651.95,dur_data_s=30.0
+1,1,outage_start,161.606,161.61,dur_data_s=30.0
+1,1,outage_end,162.096,162.1,dur_data_s=30.0
+1,1,outage_start,183.858,183.86,dur_data_s=30.0
+1,1,outage_end,185.144,185.14,dur_data_s=30.0
+1,1,outage_start,254.079,254.08,dur_data_s=300.0
+1,1,mqtt_disconnect,257.589,257.59,Keep alive timeout
+1,1,outage_end,259.073,259.07,dur_data_s=300.0
+1,1,mqtt_reconnect,259.657,259.66,"rc=Success,session_present=True"
+1,1,outage_start,552.176,552.18,dur_data_s=30.0
+1,1,outage_end,552.68,552.68,dur_data_s=30.0
+1,1,outage_start,651.45,651.45,dur_data_s=30.0
+1,1,outage_end,651.95,651.95,dur_data_s=30.0
+0,5,outage_start,37.019,37.02,dur_data_s=30.0
+0,5,outage_end,37.519,37.52,dur_data_s=30.0
+0,5,outage_start,59.319,59.32,dur_data_s=30.0
+0,5,outage_end,59.817,59.82,dur_data_s=30.0
+0,5,outage_start,136.478,136.48,dur_data_s=480.0
+0,5,mqtt_disconnect,139.627,139.63,Unspecified error
+0,5,outage_end,144.478,144.48,dur_data_s=480.0
+0,5,mqtt_reconnect,146.808,146.81,"rc=Success,session_present=False"
+0,5,outage_start,286.213,286.21,dur_data_s=480.0
+0,5,mqtt_disconnect,288.47,288.47,Keep alive timeout
+0,5,outage_end,294.214,294.21,dur_data_s=480.0
+0,5,mqtt_reconnect,296.547,296.55,"rc=Success,session_present=False"
+0,5,outage_start,337.46,337.46,dur_data_s=30.0
+0,5,outage_end,337.958,337.96,dur_data_s=30.0
+0,5,outage_start,471.802,471.8,dur_data_s=480.0
+0,5,mqtt_disconnect,474.652,474.65,Keep alive timeout
+0,5,outage_end,479.8,479.8,dur_data_s=480.0
+0,5,mqtt_reconnect,482.722,482.72,"rc=Success,session_present=False"
+0,5,outage_start,492.426,492.43,dur_data_s=119.9
+0,5,outage_end,494.432,494.43,dur_data_s=119.9
+0,5,mqtt_disconnect,495.468,495.47,Keep alive timeout
+0,5,mqtt_reconnect,496.522,496.52,"rc=Success,session_present=False"
+0,5,outage_start,500.544,500.54,dur_data_s=30.0
+0,5,outage_end,501.04,501.04,dur_data_s=30.0
+0,5,outage_start,535.653,535.65,dur_data_s=480.0
+0,5,mqtt_disconnect,539.253,539.25,Keep alive timeout
+0,5,outage_end,543.657,543.66,dur_data_s=480.0
+0,5,mqtt_reconnect,546.436,546.44,"rc=Success,session_present=False"
+1,5,outage_start,37.022,37.02,dur_data_s=30.0
+1,5,outage_end,37.521,37.52,dur_data_s=30.0
+1,5,outage_start,59.321,59.32,dur_data_s=30.0
+1,5,outage_end,59.82,59.82,dur_data_s=30.0
+1,5,outage_start,136.48,136.48,dur_data_s=480.0
+1,5,mqtt_disconnect,139.769,139.77,Keep alive timeout
+1,5,outage_end,144.479,144.48,dur_data_s=480.0
+1,5,mqtt_reconnect,146.933,146.93,"rc=Success,session_present=True"
+1,5,outage_start,286.215,286.21,dur_data_s=480.0
+1,5,mqtt_disconnect,289.605,289.61,Unspecified error
+1,5,outage_end,294.216,294.22,dur_data_s=480.0
+1,5,mqtt_reconnect,296.824,296.82,"rc=Success,session_present=True"
+1,5,outage_start,337.464,337.46,dur_data_s=30.0
+1,5,outage_end,337.96,337.96,dur_data_s=30.0
+1,5,outage_start,471.804,471.8,dur_data_s=480.0
+1,5,mqtt_disconnect,474.487,474.49,Keep alive timeout
+1,5,outage_end,479.802,479.8,dur_data_s=480.0
+1,5,mqtt_reconnect,482.567,482.57,"rc=Success,session_present=True"
+1,5,outage_start,492.427,492.43,dur_data_s=119.9
+1,5,outage_end,494.434,494.43,dur_data_s=119.9
+1,5,mqtt_disconnect,495.136,495.14,Keep alive timeout
+1,5,mqtt_reconnect,496.198,496.2,"rc=Success,session_present=True"
+1,5,outage_start,500.546,500.55,dur_data_s=30.0
+1,5,outage_end,501.042,501.04,dur_data_s=30.0
+1,5,outage_start,535.655,535.66,dur_data_s=480.0
+1,5,mqtt_disconnect,539.586,539.59,Keep alive timeout
+1,5,outage_end,543.659,543.66,dur_data_s=480.0
+1,5,mqtt_reconnect,545.787,545.79,"rc=Success,session_present=True"
+0,10,outage_start,27.711,27.71,dur_data_s=30.0
+0,10,outage_end,28.209,28.21,dur_data_s=30.0
+0,10,outage_start,79.322,79.32,dur_data_s=120.0
+0,10,outage_end,81.304,81.3,dur_data_s=120.0
+0,10,mqtt_disconnect,82.621,82.62,Keep alive timeout
+0,10,mqtt_reconnect,83.676,83.68,"rc=Success,session_present=False"
+0,10,outage_start,128.148,128.15,dur_data_s=120.0
+0,10,outage_end,130.138,130.14,dur_data_s=120.0
+0,10,mqtt_disconnect,131.019,131.02,Keep alive timeout
+0,10,mqtt_reconnect,132.076,132.08,"rc=Success,session_present=False"
+0,10,outage_start,134.341,134.34,dur_data_s=30.0
+0,10,outage_end,134.842,134.84,dur_data_s=30.0
+0,10,outage_start,168.301,168.3,dur_data_s=300.0
+0,10,mqtt_disconnect,170.672,170.67,Keep alive timeout
+0,10,outage_end,173.298,173.3,dur_data_s=300.0
+0,10,mqtt_reconnect,175.802,175.8,"rc=Success,session_present=False"
+0,10,outage_start,182.302,182.3,dur_data_s=30.0
+0,10,outage_end,182.803,182.8,dur_data_s=30.0
+0,10,outage_start,189.292,189.29,dur_data_s=30.0
+0,10,outage_end,189.786,189.79,dur_data_s=30.0
+0,10,outage_start,205.669,205.67,dur_data_s=300.0
+0,10,mqtt_disconnect,208.649,208.65,Unspecified error
+0,10,outage_end,210.671,210.67,dur_data_s=300.0
+0,10,mqtt_reconnect,210.76,210.76,"rc=Success,session_present=False"
+0,10,outage_start,226.271,226.27,dur_data_s=120.0
+0,10,outage_end,228.273,228.27,dur_data_s=120.0
+0,10,mqtt_disconnect,228.837,228.84,Keep alive timeout
+0,10,mqtt_reconnect,229.893,229.89,"rc=Success,session_present=False"
+0,10,outage_start,234.263,234.26,dur_data_s=30.0
+0,10,outage_end,234.752,234.75,dur_data_s=30.0
+0,10,outage_start,250.15,250.15,dur_data_s=30.0
+0,10,outage_end,250.65,250.65,dur_data_s=30.0
+0,10,outage_start,282.486,282.49,dur_data_s=30.0
+0,10,outage_end,282.987,282.99,dur_data_s=30.0
+0,10,outage_start,306.505,306.5,dur_data_s=300.0
+0,10,mqtt_disconnect,309.12,309.12,Keep alive timeout
+0,10,outage_end,311.505,311.51,dur_data_s=300.0
+0,10,mqtt_reconnect,314.297,314.3,"rc=Success,session_present=False"
+0,10,outage_start,351.575,351.57,dur_data_s=300.0
+0,10,mqtt_disconnect,354.608,354.61,Unspecified error
+0,10,outage_end,356.602,356.6,dur_data_s=300.0
+0,10,mqtt_reconnect,356.686,356.69,"rc=Success,session_present=False"
+0,10,outage_start,447.766,447.77,dur_data_s=480.0
+0,10,mqtt_disconnect,450.037,450.04,Keep alive timeout
+0,10,outage_end,455.765,455.76,dur_data_s=480.0
+0,10,mqtt_reconnect,458.105,458.1,"rc=Success,session_present=False"
+0,10,outage_start,468.807,468.81,dur_data_s=120.0
+0,10,outage_end,470.799,470.8,dur_data_s=120.0
+0,10,outage_start,492.024,492.02,dur_data_s=300.0
+0,10,mqtt_disconnect,494.469,494.47,Keep alive timeout
+0,10,outage_end,497.024,497.02,dur_data_s=300.0
+0,10,mqtt_reconnect,499.64,499.64,"rc=Success,session_present=False"
+0,10,outage_start,502.79,502.79,dur_data_s=120.0
+0,10,outage_end,504.791,504.79,dur_data_s=120.0
+0,10,mqtt_disconnect,506.037,506.04,Keep alive timeout
+0,10,mqtt_reconnect,507.091,507.09,"rc=Success,session_present=False"
+0,10,outage_start,518.904,518.9,dur_data_s=300.0
+0,10,mqtt_disconnect,522.111,522.11,Keep alive timeout
+0,10,outage_end,523.899,523.9,dur_data_s=300.0
+0,10,mqtt_reconnect,524.276,524.28,"rc=Success,session_present=False"
+0,10,outage_start,531.685,531.68,dur_data_s=30.0
+0,10,outage_end,532.181,532.18,dur_data_s=30.0
+0,10,outage_start,550.874,550.87,dur_data_s=300.0
+0,10,mqtt_disconnect,553.121,553.12,Keep alive timeout
+0,10,outage_end,555.875,555.87,dur_data_s=300.0
+0,10,mqtt_reconnect,558.269,558.27,"rc=Success,session_present=False"
+0,10,outage_start,574.667,574.67,dur_data_s=300.0
+0,10,mqtt_disconnect,577.403,577.4,Keep alive timeout
+0,10,outage_end,579.661,579.66,dur_data_s=300.0
+0,10,mqtt_reconnect,582.519,582.52,"rc=Success,session_present=False"
+0,10,outage_start,587.905,587.9,dur_data_s=300.0
+0,10,mqtt_disconnect,590.954,590.95,Keep alive timeout
+0,10,outage_end,592.907,592.91,dur_data_s=300.0
+0,10,mqtt_reconnect,593.031,593.03,"rc=Success,session_present=False"
+0,10,outage_start,599.094,599.09,dur_data_s=120.0
+0,10,outage_end,601.101,601.1,dur_data_s=120.0
+0,10,outage_start,624.982,624.98,dur_data_s=120.0
+0,10,outage_end,626.98,626.98,dur_data_s=120.0
+0,10,mqtt_disconnect,628.453,628.45,Keep alive timeout
+0,10,mqtt_reconnect,629.512,629.51,"rc=Success,session_present=False"
+0,10,outage_start,683.657,683.66,dur_data_s=30.0
+0,10,outage_end,684.157,684.16,dur_data_s=30.0
+0,10,outage_start,689.001,689.0,dur_data_s=30.0
+0,10,outage_end,689.501,689.5,dur_data_s=30.0
+1,10,outage_start,27.714,27.71,dur_data_s=30.0
+1,10,outage_end,28.215,28.22,dur_data_s=30.0
+1,10,outage_start,79.329,79.33,dur_data_s=120.0
+1,10,outage_end,81.307,81.31,dur_data_s=120.0
+1,10,mqtt_disconnect,81.809,81.81,Keep alive timeout
+1,10,mqtt_reconnect,82.882,82.88,"rc=Success,session_present=True"
+1,10,outage_start,128.155,128.16,dur_data_s=120.0
+1,10,outage_end,130.143,130.14,dur_data_s=120.0
+1,10,mqtt_disconnect,130.353,130.35,Keep alive timeout
+1,10,mqtt_reconnect,131.41,131.41,"rc=Success,session_present=True"
+1,10,outage_start,134.344,134.34,dur_data_s=30.0
+1,10,outage_end,134.843,134.84,dur_data_s=30.0
+1,10,outage_start,168.303,168.3,dur_data_s=300.0
+1,10,mqtt_disconnect,170.67,170.67,Keep alive timeout
+1,10,outage_end,173.3,173.3,dur_data_s=300.0
+1,10,mqtt_reconnect,175.802,175.8,"rc=Success,session_present=True"
+1,10,outage_start,182.304,182.3,dur_data_s=30.0
+1,10,outage_end,182.806,182.81,dur_data_s=30.0
+1,10,outage_start,189.297,189.3,dur_data_s=30.0
+1,10,outage_end,189.788,189.79,dur_data_s=30.0
+1,10,outage_start,205.671,205.67,dur_data_s=300.0
+1,10,mqtt_disconnect,208.649,208.65,Unspecified error
+1,10,outage_end,210.674,210.67,dur_data_s=300.0
+1,10,mqtt_reconnect,210.76,210.76,"rc=Success,session_present=True"
+1,10,outage_start,226.274,226.27,dur_data_s=120.0
+1,10,outage_end,228.275,228.27,dur_data_s=120.0
+1,10,mqtt_disconnect,229.644,229.64,Unspecified error
+1,10,mqtt_reconnect,230.703,230.7,"rc=Success,session_present=True"
+1,10,outage_start,234.27,234.27,dur_data_s=30.0
+1,10,outage_end,234.755,234.75,dur_data_s=30.0
+1,10,outage_start,250.151,250.15,dur_data_s=30.0
+1,10,outage_end,250.652,250.65,dur_data_s=30.0
+1,10,outage_start,282.488,282.49,dur_data_s=30.0
+1,10,outage_end,282.989,282.99,dur_data_s=30.0
+1,10,outage_start,306.507,306.51,dur_data_s=300.0
+1,10,mqtt_disconnect,309.291,309.29,Keep alive timeout
+1,10,outage_end,311.508,311.51,dur_data_s=300.0
+1,10,mqtt_reconnect,314.431,314.43,"rc=Success,session_present=True"
+1,10,outage_start,351.577,351.58,dur_data_s=300.0
+1,10,mqtt_disconnect,354.608,354.61,Unspecified error
+1,10,outage_end,356.604,356.6,dur_data_s=300.0
+1,10,mqtt_reconnect,356.687,356.69,"rc=Success,session_present=True"
+1,10,outage_start,447.769,447.77,dur_data_s=480.0
+1,10,mqtt_disconnect,450.852,450.85,Keep alive timeout
+1,10,outage_end,455.77,455.77,dur_data_s=480.0
+1,10,mqtt_reconnect,458.039,458.04,"rc=Success,session_present=True"
+1,10,outage_start,468.809,468.81,dur_data_s=120.0
+1,10,outage_end,470.802,470.8,dur_data_s=120.0
+1,10,mqtt_disconnect,472.502,472.5,Keep alive timeout
+1,10,mqtt_reconnect,473.557,473.56,"rc=Success,session_present=True"
+1,10,outage_start,492.026,492.03,dur_data_s=300.0
+1,10,mqtt_disconnect,494.304,494.3,Keep alive timeout
+1,10,outage_end,497.025,497.03,dur_data_s=300.0
+1,10,mqtt_reconnect,499.45,499.45,"rc=Success,session_present=True"
+1,10,outage_start,502.793,502.79,dur_data_s=120.0
+1,10,outage_end,504.793,504.79,dur_data_s=120.0
+1,10,mqtt_disconnect,505.706,505.71,Keep alive timeout
+1,10,mqtt_reconnect,506.806,506.81,"rc=Success,session_present=True"
+1,10,outage_start,518.91,518.91,dur_data_s=300.0
+1,10,mqtt_disconnect,521.403,521.4,Keep alive timeout
+1,10,outage_end,523.902,523.9,dur_data_s=300.0
+1,10,mqtt_reconnect,526.522,526.52,"rc=Success,session_present=True"
+1,10,outage_start,531.686,531.69,dur_data_s=30.0
+1,10,outage_end,532.183,532.18,dur_data_s=30.0
+1,10,outage_start,550.876,550.88,dur_data_s=300.0
+1,10,mqtt_disconnect,553.454,553.45,Keep alive timeout
+1,10,outage_end,555.877,555.88,dur_data_s=300.0
+1,10,mqtt_reconnect,558.589,558.59,"rc=Success,session_present=True"
+1,10,outage_start,574.67,574.67,dur_data_s=300.0
+1,10,mqtt_disconnect,577.238,577.24,Keep alive timeout
+1,10,outage_end,579.663,579.66,dur_data_s=300.0
+1,10,mqtt_reconnect,582.393,582.39,"rc=Success,session_present=True"
+1,10,outage_start,587.907,587.91,dur_data_s=300.0
+1,10,mqtt_disconnect,590.788,590.79,Keep alive timeout
+1,10,outage_end,592.909,592.91,dur_data_s=300.0
+1,10,mqtt_reconnect,595.959,595.96,"rc=Success,session_present=True"
+1,10,outage_start,599.097,599.1,dur_data_s=120.0
+1,10,outage_end,601.106,601.11,dur_data_s=120.0
+1,10,mqtt_disconnect,602.185,602.18,Keep alive timeout
+1,10,mqtt_reconnect,603.26,603.26,"rc=Success,session_present=True"
+1,10,outage_start,624.987,624.99,dur_data_s=120.0
+1,10,outage_end,626.985,626.98,dur_data_s=120.0
+1,10,outage_start,683.659,683.66,dur_data_s=30.0
+1,10,outage_end,684.159,684.16,dur_data_s=30.0
+1,10,outage_start,689.003,689.0,dur_data_s=30.0
+1,10,outage_end,689.503,689.5,dur_data_s=30.0
+0,20,outage_start,31.405,31.4,dur_data_s=480.0
+0,20,mqtt_disconnect,34.668,34.67,Unspecified error
+0,20,outage_end,39.42,39.42,dur_data_s=480.0
+0,20,mqtt_reconnect,41.85,41.85,"rc=Success,session_present=False"
+0,20,outage_start,55.889,55.89,dur_data_s=120.0
+0,20,outage_end,57.883,57.88,dur_data_s=120.0
+0,20,mqtt_disconnect,58.988,58.99,Keep alive timeout
+0,20,mqtt_reconnect,60.044,60.04,"rc=Success,session_present=False"
+0,20,outage_start,80.612,80.61,dur_data_s=480.0
+0,20,mqtt_disconnect,83.608,83.61,Unspecified error
+0,20,outage_end,88.613,88.61,dur_data_s=480.0
+0,20,mqtt_reconnect,90.814,90.81,"rc=Success,session_present=False"
+0,20,outage_start,113.35,113.35,dur_data_s=120.0
+0,20,outage_end,115.344,115.34,dur_data_s=120.0
+0,20,mqtt_disconnect,116.489,116.49,Keep alive timeout
+0,20,mqtt_reconnect,118.003,118.0,"rc=Success,session_present=False"
+0,20,outage_start,133.378,133.38,dur_data_s=480.0
+0,20,mqtt_disconnect,136.672,136.67,Unspecified error
+0,20,outage_end,141.375,141.38,dur_data_s=480.0
+0,20,mqtt_reconnect,143.864,143.86,"rc=Success,session_present=False"
+0,20,outage_start,147.06,147.06,dur_data_s=300.0
+0,20,mqtt_disconnect,150.189,150.19,Keep alive timeout
+0,20,outage_end,152.064,152.06,dur_data_s=300.0
+0,20,mqtt_reconnect,152.265,152.26,"rc=Success,session_present=False"
+0,20,outage_start,179.714,179.71,dur_data_s=120.0
+0,20,outage_end,181.709,181.71,dur_data_s=120.0
+0,20,mqtt_disconnect,183.386,183.39,Keep alive timeout
+0,20,mqtt_reconnect,185.212,185.21,"rc=Success,session_present=False"
+0,20,outage_start,195.393,195.39,dur_data_s=480.0
+0,20,mqtt_disconnect,198.629,198.63,Unspecified error
+0,20,outage_end,203.391,203.39,dur_data_s=480.0
+0,20,mqtt_reconnect,205.813,205.81,"rc=Success,session_present=False"
+0,20,outage_start,224.216,224.22,dur_data_s=120.0
+0,20,outage_end,226.217,226.22,dur_data_s=120.0
+0,20,outage_start,244.327,244.33,dur_data_s=300.0
+0,20,mqtt_disconnect,246.506,246.51,Keep alive timeout
+0,20,outage_end,249.327,249.33,dur_data_s=300.0
+0,20,mqtt_reconnect,251.667,251.67,"rc=Success,session_present=False"
+0,20,outage_start,259.488,259.49,dur_data_s=300.0
+0,20,mqtt_disconnect,262.202,262.2,Keep alive timeout
+0,20,outage_end,264.49,264.49,dur_data_s=300.0
+0,20,mqtt_reconnect,267.326,267.33,"rc=Success,session_present=False"
+0,20,outage_start,270.604,270.6,dur_data_s=120.0
+0,20,outage_end,272.6,272.6,dur_data_s=120.0
+0,20,mqtt_disconnect,273.604,273.6,Keep alive timeout
+0,20,mqtt_reconnect,274.659,274.66,"rc=Success,session_present=False"
+0,20,outage_start,277.796,277.8,dur_data_s=30.0
+0,20,outage_end,278.294,278.29,dur_data_s=30.0
+0,20,outage_start,291.252,291.25,dur_data_s=30.0
+0,20,outage_end,291.75,291.75,dur_data_s=30.0
+0,20,outage_start,297.821,297.82,dur_data_s=480.0
+0,20,mqtt_disconnect,300.371,300.37,Keep alive timeout
+0,20,outage_end,305.819,305.82,dur_data_s=480.0
+0,20,mqtt_reconnect,308.498,308.5,"rc=Success,session_present=False"
+0,20,outage_start,321.193,321.19,dur_data_s=480.0
+0,20,mqtt_disconnect,323.338,323.34,Keep alive timeout
+0,20,outage_end,329.194,329.19,dur_data_s=480.0
+0,20,mqtt_reconnect,331.419,331.42,"rc=Success,session_present=False"
+0,20,outage_start,339.051,339.05,dur_data_s=300.0
+0,20,mqtt_disconnect,342.004,342.0,Keep alive timeout
+0,20,outage_end,344.053,344.05,dur_data_s=300.0
+0,20,mqtt_reconnect,347.134,347.13,"rc=Success,session_present=False"
+0,20,outage_start,353.571,353.57,dur_data_s=480.0
+0,20,mqtt_disconnect,356.667,356.67,Unspecified error
+0,20,outage_end,361.576,361.58,dur_data_s=480.0
+0,20,mqtt_reconnect,363.831,363.83,"rc=Success,session_present=False"
+0,20,outage_start,367.982,367.98,dur_data_s=120.0
+0,20,outage_end,369.977,369.98,dur_data_s=120.0
+0,20,outage_start,376.273,376.27,dur_data_s=120.0
+0,20,outage_end,378.271,378.27,dur_data_s=120.0
+0,20,mqtt_disconnect,378.67,378.67,Keep alive timeout
+0,20,mqtt_reconnect,379.725,379.72,"rc=Success,session_present=False"
+0,20,outage_start,387.387,387.39,dur_data_s=30.0
+0,20,outage_end,387.886,387.89,dur_data_s=30.0
+0,20,outage_start,401.217,401.22,dur_data_s=120.0
+0,20,outage_end,403.216,403.22,dur_data_s=120.0
+0,20,mqtt_disconnect,404.607,404.61,Unspecified error
+0,20,mqtt_reconnect,405.665,405.67,"rc=Success,session_present=False"
+0,20,outage_start,428.035,428.04,dur_data_s=30.0
+0,20,outage_end,428.541,428.54,dur_data_s=30.0
+0,20,outage_start,446.974,446.97,dur_data_s=300.0
+0,20,mqtt_disconnect,450.536,450.54,Keep alive timeout
+0,20,outage_end,451.97,451.97,dur_data_s=300.0
+0,20,mqtt_reconnect,452.616,452.62,"rc=Success,session_present=False"
+0,20,outage_start,457.651,457.65,dur_data_s=30.0
+0,20,outage_end,458.152,458.15,dur_data_s=30.0
+0,20,outage_start,470.189,470.19,dur_data_s=480.0
+0,20,mqtt_disconnect,473.004,473.0,Keep alive timeout
+0,20,outage_end,478.184,478.18,dur_data_s=480.0
+0,20,mqtt_reconnect,481.071,481.07,"rc=Success,session_present=False"
+0,20,outage_start,483.594,483.59,dur_data_s=120.0
+0,20,outage_end,485.59,485.59,dur_data_s=120.0
+0,20,outage_start,491.302,491.3,dur_data_s=300.0
+0,20,mqtt_disconnect,493.821,493.82,Keep alive timeout
+0,20,outage_end,496.301,496.3,dur_data_s=300.0
+0,20,mqtt_reconnect,499.002,499.0,"rc=Success,session_present=False"
+0,20,outage_start,519.455,519.45,dur_data_s=300.0
+0,20,mqtt_disconnect,522.404,522.4,Keep alive timeout
+0,20,outage_end,524.462,524.46,dur_data_s=300.0
+0,20,mqtt_reconnect,527.541,527.54,"rc=Success,session_present=False"
+0,20,outage_start,547.736,547.74,dur_data_s=30.0
+0,20,outage_end,548.24,548.24,dur_data_s=30.0
+0,20,outage_start,559.833,559.83,dur_data_s=120.0
+0,20,outage_end,561.833,561.83,dur_data_s=120.0
+0,20,mqtt_disconnect,563.631,563.63,Unspecified error
+0,20,mqtt_reconnect,564.694,564.69,"rc=Success,session_present=False"
+0,20,outage_start,566.89,566.89,dur_data_s=30.0
+0,20,outage_end,567.386,567.39,dur_data_s=30.0
+0,20,outage_start,577.395,577.39,dur_data_s=120.0
+0,20,outage_end,579.389,579.39,dur_data_s=120.0
+0,20,mqtt_disconnect,579.554,579.55,Keep alive timeout
+0,20,mqtt_reconnect,580.613,580.61,"rc=Success,session_present=False"
+0,20,outage_start,586.526,586.53,dur_data_s=120.0
+0,20,outage_end,588.532,588.53,dur_data_s=120.0
+0,20,mqtt_disconnect,589.138,589.14,Keep alive timeout
+0,20,mqtt_reconnect,590.192,590.19,"rc=Success,session_present=False"
+0,20,outage_start,593.818,593.82,dur_data_s=300.0
+0,20,mqtt_disconnect,596.571,596.57,Keep alive timeout
+0,20,outage_end,598.818,598.82,dur_data_s=300.0
+0,20,mqtt_reconnect,601.715,601.71,"rc=Success,session_present=False"
+0,20,outage_start,605.088,605.09,dur_data_s=30.0
+0,20,outage_end,605.591,605.59,dur_data_s=30.0
+0,20,outage_start,610.805,610.8,dur_data_s=30.0
+0,20,outage_end,611.295,611.3,dur_data_s=30.0
+0,20,outage_start,618.989,618.99,dur_data_s=120.0
+0,20,outage_end,620.989,620.99,dur_data_s=120.0
+0,20,mqtt_disconnect,622.642,622.64,Unspecified error
+0,20,mqtt_reconnect,623.699,623.7,"rc=Success,session_present=False"
+0,20,outage_start,668.562,668.56,dur_data_s=30.0
+0,20,outage_end,669.061,669.06,dur_data_s=30.0
+0,20,outage_start,675.273,675.27,dur_data_s=300.0
+0,20,mqtt_disconnect,678.66,678.66,Unspecified error
+0,20,outage_end,680.273,680.27,dur_data_s=300.0
+0,20,mqtt_reconnect,680.774,680.77,"rc=Success,session_present=False"
+0,20,outage_start,690.917,690.92,dur_data_s=120.0
+0,20,outage_end,692.919,692.92,dur_data_s=120.0
+0,20,outage_start,701.869,701.87,dur_data_s=120.0
+0,20,outage_end,703.867,703.87,dur_data_s=120.0
+0,20,mqtt_disconnect,705.437,705.44,Keep alive timeout
+0,20,mqtt_reconnect,706.492,706.49,"rc=Success,session_present=False"
+1,20,outage_start,31.409,31.41,dur_data_s=480.0
+1,20,mqtt_disconnect,34.387,34.39,Keep alive timeout
+1,20,outage_end,39.423,39.42,dur_data_s=480.0
+1,20,mqtt_reconnect,41.592,41.59,"rc=Success,session_present=True"
+1,20,outage_start,55.892,55.89,dur_data_s=120.0
+1,20,outage_end,57.885,57.88,dur_data_s=120.0
+1,20,mqtt_disconnect,58.338,58.34,Keep alive timeout
+1,20,mqtt_reconnect,59.4,59.4,"rc=Success,session_present=True"
+1,20,outage_start,80.614,80.61,dur_data_s=480.0
+1,20,mqtt_disconnect,83.608,83.61,Unspecified error
+1,20,outage_end,88.615,88.61,dur_data_s=480.0
+1,20,mqtt_reconnect,90.815,90.81,"rc=Success,session_present=True"
+1,20,outage_start,113.352,113.35,dur_data_s=120.0
+1,20,outage_end,115.348,115.35,dur_data_s=120.0
+1,20,outage_start,133.381,133.38,dur_data_s=480.0
+1,20,mqtt_disconnect,136.672,136.67,Unspecified error
+1,20,outage_end,141.377,141.38,dur_data_s=480.0
+1,20,mqtt_reconnect,143.864,143.86,"rc=Success,session_present=True"
+1,20,outage_start,147.062,147.06,dur_data_s=300.0
+1,20,mqtt_disconnect,150.189,150.19,Keep alive timeout
+1,20,outage_end,152.068,152.07,dur_data_s=300.0
+1,20,mqtt_reconnect,152.264,152.26,"rc=Success,session_present=True"
+1,20,outage_start,179.719,179.72,dur_data_s=120.0
+1,20,outage_end,181.712,181.71,dur_data_s=120.0
+1,20,mqtt_disconnect,182.238,182.24,Keep alive timeout
+1,20,mqtt_reconnect,183.296,183.3,"rc=Success,session_present=True"
+1,20,outage_start,195.395,195.39,dur_data_s=480.0
+1,20,mqtt_disconnect,197.772,197.77,Keep alive timeout
+1,20,outage_end,203.393,203.39,dur_data_s=480.0
+1,20,mqtt_reconnect,205.844,205.84,"rc=Success,session_present=True"
+1,20,outage_start,224.218,224.22,dur_data_s=120.0
+1,20,outage_end,226.218,226.22,dur_data_s=120.0
+1,20,outage_start,244.33,244.33,dur_data_s=300.0
+1,20,mqtt_disconnect,247.17,247.17,Keep alive timeout
+1,20,outage_end,249.329,249.33,dur_data_s=300.0
+1,20,mqtt_reconnect,252.35,252.35,"rc=Success,session_present=True"
+1,20,outage_start,259.489,259.49,dur_data_s=300.0
+1,20,mqtt_disconnect,262.619,262.62,Unspecified error
+1,20,outage_end,264.492,264.49,dur_data_s=300.0
+1,20,mqtt_reconnect,264.714,264.71,"rc=Success,session_present=True"
+1,20,outage_start,270.607,270.61,dur_data_s=120.0
+1,20,outage_end,272.602,272.6,dur_data_s=120.0
+1,20,mqtt_disconnect,273.631,273.63,Unspecified error
+1,20,mqtt_reconnect,274.688,274.69,"rc=Success,session_present=True"
+1,20,outage_start,277.797,277.8,dur_data_s=30.0
+1,20,outage_end,278.296,278.3,dur_data_s=30.0
+1,20,outage_start,291.255,291.25,dur_data_s=30.0
+1,20,outage_end,291.751,291.75,dur_data_s=30.0
+1,20,outage_start,297.826,297.83,dur_data_s=480.0
+1,20,mqtt_disconnect,301.71,301.71,Keep alive timeout
+1,20,outage_end,305.821,305.82,dur_data_s=480.0
+1,20,mqtt_reconnect,307.967,307.97,"rc=Success,session_present=True"
+1,20,outage_start,321.196,321.2,dur_data_s=480.0
+1,20,mqtt_disconnect,324.487,324.49,Keep alive timeout
+1,20,outage_end,329.197,329.2,dur_data_s=480.0
+1,20,mqtt_reconnect,331.704,331.7,"rc=Success,session_present=True"
+1,20,outage_start,339.054,339.05,dur_data_s=300.0
+1,20,mqtt_disconnect,342.17,342.17,Keep alive timeout
+1,20,outage_end,344.055,344.05,dur_data_s=300.0
+1,20,mqtt_reconnect,344.267,344.27,"rc=Success,session_present=True"
+1,20,outage_start,353.572,353.57,dur_data_s=480.0
+1,20,mqtt_disconnect,355.703,355.7,Keep alive timeout
+1,20,outage_end,361.577,361.58,dur_data_s=480.0
+1,20,mqtt_reconnect,363.77,363.77,"rc=Success,session_present=True"
+1,20,outage_start,367.985,367.98,dur_data_s=120.0
+1,20,outage_end,369.978,369.98,dur_data_s=120.0
+1,20,mqtt_disconnect,371.701,371.7,Unspecified error
+1,20,mqtt_reconnect,372.759,372.76,"rc=Success,session_present=True"
+1,20,outage_start,376.275,376.28,dur_data_s=120.0
+1,20,outage_end,378.274,378.27,dur_data_s=120.0
+1,20,mqtt_disconnect,379.001,379.0,Keep alive timeout
+1,20,mqtt_reconnect,380.059,380.06,"rc=Success,session_present=True"
+1,20,outage_start,387.389,387.39,dur_data_s=30.0
+1,20,outage_end,387.888,387.89,dur_data_s=30.0
+1,20,outage_start,401.219,401.22,dur_data_s=120.0
+1,20,outage_end,403.219,403.22,dur_data_s=120.0
+1,20,mqtt_disconnect,404.607,404.61,Unspecified error
+1,20,mqtt_reconnect,405.666,405.67,"rc=Success,session_present=True"
+1,20,outage_start,428.038,428.04,dur_data_s=30.0
+1,20,outage_end,428.543,428.54,dur_data_s=30.0
+1,20,outage_start,446.976,446.98,dur_data_s=300.0
+1,20,mqtt_disconnect,451.186,451.19,Keep alive timeout
+1,20,outage_end,451.972,451.97,dur_data_s=300.0
+1,20,mqtt_reconnect,452.242,452.24,"rc=Success,session_present=True"
+1,20,outage_start,457.654,457.65,dur_data_s=30.0
+1,20,outage_end,458.154,458.15,dur_data_s=30.0
+1,20,outage_start,470.192,470.19,dur_data_s=480.0
+1,20,mqtt_disconnect,473.004,473.0,Keep alive timeout
+1,20,outage_end,478.187,478.19,dur_data_s=480.0
+1,20,mqtt_reconnect,481.069,481.07,"rc=Success,session_present=True"
+1,20,outage_start,483.596,483.6,dur_data_s=120.0
+1,20,outage_end,485.593,485.59,dur_data_s=120.0
+1,20,mqtt_disconnect,487.37,487.37,Keep alive timeout
+1,20,mqtt_reconnect,488.43,488.43,"rc=Success,session_present=True"
+1,20,outage_start,491.303,491.3,dur_data_s=300.0
+1,20,mqtt_disconnect,494.629,494.63,Unspecified error
+1,20,outage_end,496.303,496.3,dur_data_s=300.0
+1,20,mqtt_reconnect,496.712,496.71,"rc=Success,session_present=True"
+1,20,outage_start,519.458,519.46,dur_data_s=300.0
+1,20,mqtt_disconnect,522.404,522.4,Keep alive timeout
+1,20,outage_end,524.466,524.47,dur_data_s=300.0
+1,20,mqtt_reconnect,527.541,527.54,"rc=Success,session_present=True"
+1,20,outage_start,547.737,547.74,dur_data_s=30.0
+1,20,outage_end,548.242,548.24,dur_data_s=30.0
+1,20,outage_start,559.836,559.84,dur_data_s=120.0
+1,20,outage_end,561.835,561.83,dur_data_s=120.0
+1,20,mqtt_disconnect,562.703,562.7,Keep alive timeout
+1,20,mqtt_reconnect,563.757,563.76,"rc=Success,session_present=True"
+1,20,outage_start,566.892,566.89,dur_data_s=30.0
+1,20,outage_end,567.39,567.39,dur_data_s=30.0
+1,20,outage_start,577.397,577.4,dur_data_s=120.0
+1,20,outage_end,579.391,579.39,dur_data_s=120.0
+1,20,mqtt_disconnect,580.385,580.39,Keep alive timeout
+1,20,mqtt_reconnect,581.442,581.44,"rc=Success,session_present=True"
+1,20,outage_start,586.529,586.53,dur_data_s=120.0
+1,20,outage_end,588.533,588.53,dur_data_s=120.0
+1,20,mqtt_disconnect,589.664,589.66,Unspecified error
+1,20,mqtt_reconnect,590.721,590.72,"rc=Success,session_present=True"
+1,20,outage_start,593.82,593.82,dur_data_s=300.0
+1,20,mqtt_disconnect,597.073,597.07,Keep alive timeout
+1,20,outage_end,598.82,598.82,dur_data_s=300.0
+1,20,mqtt_reconnect,599.18,599.18,"rc=Success,session_present=True"
+1,20,outage_start,605.09,605.09,dur_data_s=30.0
+1,20,outage_end,605.593,605.59,dur_data_s=30.0
+1,20,outage_start,610.808,610.81,dur_data_s=30.0
+1,20,outage_end,611.298,611.3,dur_data_s=30.0
+1,20,outage_start,618.993,618.99,dur_data_s=120.0
+1,20,outage_end,620.994,620.99,dur_data_s=120.0
+1,20,mqtt_disconnect,622.643,622.64,Unspecified error
+1,20,mqtt_reconnect,623.699,623.7,"rc=Success,session_present=True"
+1,20,outage_start,668.564,668.56,dur_data_s=30.0
+1,20,outage_end,669.064,669.06,dur_data_s=30.0
+1,20,outage_start,675.275,675.27,dur_data_s=300.0
+1,20,mqtt_disconnect,679.501,679.5,Keep alive timeout
+1,20,outage_end,680.275,680.27,dur_data_s=300.0
+1,20,mqtt_reconnect,680.557,680.56,"rc=Success,session_present=True"
+1,20,outage_start,690.919,690.92,dur_data_s=120.0
+1,20,outage_end,692.921,692.92,dur_data_s=120.0
+1,20,mqtt_disconnect,693.051,693.05,Keep alive timeout
+1,20,mqtt_reconnect,694.114,694.11,"rc=Success,session_present=True"
+1,20,outage_start,701.872,701.87,dur_data_s=120.0
+1,20,outage_end,703.869,703.87,dur_data_s=120.0
+1,20,mqtt_disconnect,704.621,704.62,Keep alive timeout
+1,20,mqtt_reconnect,705.679,705.68,"rc=Success,session_present=True"

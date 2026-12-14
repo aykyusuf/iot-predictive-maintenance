@@ -1,0 +1,389 @@
+{
+  "dataset": "MetroPT-3",
+  "window_seconds": 600,
+  "stride_seconds": 60,
+  "pre_failure_hours": 2.0,
+  "alarm_consecutive_k": 3,
+  "feature_count": 43,
+  "total_windows": 252709,
+  "label_distribution": {
+    "normal": 247267,
+    "pre_failure": 480,
+    "during_failure": 4962
+  },
+  "models": {
+    "isolation_forest": {
+      "threshold": 0.07716364901557851,
+      "alarm_consecutive_k": 3,
+      "pre_failure_hours": 2.0,
+      "eval_start": "2020-04-17T22:00:00",
+      "eval_end": "2020-09-01T03:59:00",
+      "eval_window_count": 159623,
+      "observed_normal_days": 107.07,
+      "failures_detected_pre_failure": 4,
+      "failures_detected_total_event": 4,
+      "failures_total": 4,
+      "per_failure": [
+        {
+          "failure_id": 1,
+          "failure_start": "2020-04-18T00:00:00",
+          "failure_end": "2020-04-18T23:59:00",
+          "detected_pre_failure": true,
+          "lead_time_minutes": 113.0,
+          "first_pre_failure_alarm": "2020-04-17T22:07:00",
+          "detected_during_or_pre_failure": true,
+          "first_event_alarm": "2020-04-17T22:07:00",
+          "offset_before_start_minutes": 113.0,
+          "lead_time_before_end_minutes": 1552.0
+        },
+        {
+          "failure_id": 2,
+          "failure_start": "2020-05-29T23:30:00",
+          "failure_end": "2020-05-30T06:00:00",
+          "detected_pre_failure": true,
+          "lead_time_minutes": 10.0,
+          "first_pre_failure_alarm": "2020-05-29T23:20:00",
+          "detected_during_or_pre_failure": true,
+          "first_event_alarm": "2020-05-29T23:20:00",
+          "offset_before_start_minutes": 10.0,
+          "lead_time_before_end_minutes": 400.0
+        },
+        {
+          "failure_id": 3,
+          "failure_start": "2020-06-05T10:00:00",
+          "failure_end": "2020-06-07T14:30:00",
+          "detected_pre_failure": true,
+          "lead_time_minutes": 6.0,
+          "first_pre_failure_alarm": "2020-06-05T09:54:00",
+          "detected_during_or_pre_failure": true,
+          "first_event_alarm": "2020-06-05T09:54:00",
+          "offset_before_start_minutes": 6.0,
+          "lead_time_before_end_minutes": 3156.0
+        },
+        {
+          "failure_id": 4,
+          "failure_start": "2020-07-15T14:30:00",
+          "failure_end": "2020-07-15T19:00:00",
+          "detected_pre_failure": true,
+          "lead_time_minutes": 109.0,
+          "first_pre_failure_alarm": "2020-07-15T12:41:00",
+          "detected_during_or_pre_failure": true,
+          "first_event_alarm": "2020-07-15T12:41:00",
+          "offset_before_start_minutes": 109.0,
+          "lead_time_before_end_minutes": 379.0
+        }
+      ],
+      "false_alarms": {
+        "total_false_alarm_events": 142,
+        "false_alarms_per_day": 1.326,
+        "total_false_alarm_windows": 8626,
+        "false_alarm_windows_per_day": 80.564
+      },
+      "window_metrics_pre_failure": {
+        "precision": 0.0038,
+        "recall": 0.0688,
+        "f1": 0.0072,
+        "pr_auc": 0.0079,
+        "raw_threshold_precision": 0.0062,
+        "raw_threshold_recall": 0.1187,
+        "raw_threshold_f1": 0.0119,
+        "support_positive_windows": 480,
+        "support_normal_windows": 154181
+      },
+      "window_metrics_all_fault": {
+        "precision": 0.31,
+        "recall": 0.7122,
+        "f1": 0.432,
+        "pr_auc": 0.2103
+      },
+      "train_window_count": 93086,
+      "train_end": "2020-04-17T21:59:00",
+      "threshold_method": "train_normal_p99"
+    },
+    "autoencoder": {
+      "threshold": 2.956627368927002,
+      "alarm_consecutive_k": 3,
+      "pre_failure_hours": 2.0,
+      "eval_start": "2020-04-17T22:00:00",
+      "eval_end": "2020-09-01T03:59:00",
+      "eval_window_count": 159623,
+      "observed_normal_days": 107.07,
+      "failures_detected_pre_failure": 3,
+      "failures_detected_total_event": 4,
+      "failures_total": 4,
+      "per_failure": [
+        {
+          "failure_id": 1,
+          "failure_start": "2020-04-18T00:00:00",
+          "failure_end": "2020-04-18T23:59:00",
+          "detected_pre_failure": true,
+          "lead_time_minutes": 118.0,
+          "first_pre_failure_alarm": "2020-04-17T22:02:00",
+          "detected_during_or_pre_failure": true,
+          "first_event_alarm": "2020-04-17T22:02:00",
+          "offset_before_start_minutes": 118.0,
+          "lead_time_before_end_minutes": 1557.0
+        },
+        {
+          "failure_id": 2,
+          "failure_start": "2020-05-29T23:30:00",
+          "failure_end": "2020-05-30T06:00:00",
+          "detected_pre_failure": true,
+          "lead_time_minutes": 5.0,
+          "first_pre_failure_alarm": "2020-05-29T23:25:00",
+          "detected_during_or_pre_failure": true,
+          "first_event_alarm": "2020-05-29T23:25:00",
+          "offset_before_start_minutes": 5.0,
+          "lead_time_before_end_minutes": 395.0
+        },
+        {
+          "failure_id": 3,
+          "failure_start": "2020-06-05T10:00:00",
+          "failure_end": "2020-06-07T14:30:00",
+          "detected_pre_failure": true,
+          "lead_time_minutes": 1.0,
+          "first_pre_failure_alarm": "2020-06-05T09:59:00",
+          "detected_during_or_pre_failure": true,
+          "first_event_alarm": "2020-06-05T09:59:00",
+          "offset_before_start_minutes": 1.0,
+          "lead_time_before_end_minutes": 3151.0
+        },
+        {
+          "failure_id": 4,
+          "failure_start": "2020-07-15T14:30:00",
+          "failure_end": "2020-07-15T19:00:00",
+          "detected_pre_failure": false,
+          "lead_time_minutes": null,
+          "first_pre_failure_alarm": null,
+          "detected_during_or_pre_failure": true,
+          "first_event_alarm": "2020-07-15T17:25:00",
+          "offset_before_start_minutes": -175.0,
+          "lead_time_before_end_minutes": 95.0
+        }
+      ],
+      "false_alarms": {
+        "total_false_alarm_events": 87,
+        "false_alarms_per_day": 0.813,
+        "total_false_alarm_windows": 8100,
+        "false_alarm_windows_per_day": 75.651
+      },
+      "window_metrics_pre_failure": {
+        "precision": 0.0133,
+        "recall": 0.2271,
+        "f1": 0.0251,
+        "pr_auc": 0.0079,
+        "raw_threshold_precision": 0.0141,
+        "raw_threshold_recall": 0.2521,
+        "raw_threshold_f1": 0.0268,
+        "support_positive_windows": 480,
+        "support_normal_windows": 154181
+      },
+      "window_metrics_all_fault": {
+        "precision": 0.3752,
+        "recall": 0.8938,
+        "f1": 0.5285,
+        "pr_auc": 0.4452
+      },
+      "device": "mps",
+      "best_val_mse": 0.573333,
+      "train_window_count": 93086,
+      "threshold_method": "train_reconstruction_error_p99"
+    },
+    "xgboost_lofo": {
+      "threshold": 0.5,
+      "alarm_consecutive_k": 3,
+      "pre_failure_hours": 2.0,
+      "eval_start": "2020-02-01T00:10:00",
+      "eval_end": "2020-09-01T03:59:00",
+      "eval_window_count": 252709,
+      "observed_normal_days": 171.71,
+      "failures_detected_pre_failure": 1,
+      "failures_detected_total_event": 3,
+      "failures_total": 4,
+      "per_failure": [
+        {
+          "failure_id": 1,
+          "failure_start": "2020-04-18T00:00:00",
+          "failure_end": "2020-04-18T23:59:00",
+          "detected_pre_failure": false,
+          "lead_time_minutes": null,
+          "first_pre_failure_alarm": null,
+          "detected_during_or_pre_failure": true,
+          "first_event_alarm": "2020-04-18T00:31:00",
+          "offset_before_start_minutes": -31.0,
+          "lead_time_before_end_minutes": 1408.0
+        },
+        {
+          "failure_id": 2,
+          "failure_start": "2020-05-29T23:30:00",
+          "failure_end": "2020-05-30T06:00:00",
+          "detected_pre_failure": true,
+          "lead_time_minutes": 2.0,
+          "first_pre_failure_alarm": "2020-05-29T23:28:00",
+          "detected_during_or_pre_failure": true,
+          "first_event_alarm": "2020-05-29T23:28:00",
+          "offset_before_start_minutes": 2.0,
+          "lead_time_before_end_minutes": 392.0
+        },
+        {
+          "failure_id": 3,
+          "failure_start": "2020-06-05T10:00:00",
+          "failure_end": "2020-06-07T14:30:00",
+          "detected_pre_failure": false,
+          "lead_time_minutes": null,
+          "first_pre_failure_alarm": null,
+          "detected_during_or_pre_failure": true,
+          "first_event_alarm": "2020-06-05T10:02:00",
+          "offset_before_start_minutes": -2.0,
+          "lead_time_before_end_minutes": 3148.0
+        },
+        {
+          "failure_id": 4,
+          "failure_start": "2020-07-15T14:30:00",
+          "failure_end": "2020-07-15T19:00:00",
+          "detected_pre_failure": false,
+          "lead_time_minutes": null,
+          "first_pre_failure_alarm": null,
+          "detected_during_or_pre_failure": false,
+          "first_event_alarm": null,
+          "offset_before_start_minutes": null,
+          "lead_time_before_end_minutes": null
+        }
+      ],
+      "false_alarms": {
+        "total_false_alarm_events": 119,
+        "false_alarms_per_day": 0.693,
+        "total_false_alarm_windows": 2820,
+        "false_alarm_windows_per_day": 16.423
+      },
+      "window_metrics_pre_failure": {
+        "precision": 0.0007,
+        "recall": 0.0042,
+        "f1": 0.0012,
+        "pr_auc": 0.002,
+        "raw_threshold_precision": 0.0012,
+        "raw_threshold_recall": 0.0083,
+        "raw_threshold_f1": 0.0021,
+        "support_positive_windows": 480,
+        "support_normal_windows": 247267
+      },
+      "window_metrics_all_fault": {
+        "precision": 0.2411,
+        "recall": 0.1646,
+        "f1": 0.1957,
+        "pr_auc": 0.1509
+      },
+      "validation_scheme": "leave_one_failure_out_time_blocks_3class",
+      "classes": {
+        "0": "normal",
+        "1": "pre_failure_2h",
+        "2": "during_failure"
+      },
+      "score_definition": "P(pre_failure) + P(during_failure)",
+      "folds": [
+        {
+          "held_out_failure_id": 1,
+          "train_windows": 135844,
+          "train_pre_failure": 360,
+          "train_during_failure": 3528,
+          "test_windows": 116865,
+          "pr_auc_pre_failure": 0.0009,
+          "pr_auc_all_fault": 0.1868,
+          "f1_all_fault": 0.2953,
+          "detected_pre_failure": false,
+          "detected_during_or_pre_failure": true,
+          "lead_time_minutes": null,
+          "offset_before_start_minutes": -31.0,
+          "false_alarms_per_day": 0.412
+        },
+        {
+          "held_out_failure_id": 2,
+          "train_windows": 225170,
+          "train_pre_failure": 360,
+          "train_during_failure": 4571,
+          "test_windows": 27539,
+          "pr_auc_pre_failure": 0.0057,
+          "pr_auc_all_fault": 0.2905,
+          "f1_all_fault": 0.3508,
+          "detected_pre_failure": true,
+          "detected_during_or_pre_failure": true,
+          "lead_time_minutes": 2.0,
+          "offset_before_start_minutes": 2.0,
+          "false_alarms_per_day": 0.426
+        },
+        {
+          "held_out_failure_id": 3,
+          "train_windows": 221995,
+          "train_pre_failure": 360,
+          "train_during_failure": 2096,
+          "test_windows": 30714,
+          "pr_auc_pre_failure": 0.0055,
+          "pr_auc_all_fault": 0.6143,
+          "f1_all_fault": 0.0067,
+          "detected_pre_failure": false,
+          "detected_during_or_pre_failure": true,
+          "lead_time_minutes": null,
+          "offset_before_start_minutes": -2.0,
+          "false_alarms_per_day": 0.156
+        },
+        {
+          "held_out_failure_id": 4,
+          "train_windows": 175118,
+          "train_pre_failure": 360,
+          "train_during_failure": 4691,
+          "test_windows": 77591,
+          "pr_auc_pre_failure": 0.0019,
+          "pr_auc_all_fault": 0.0072,
+          "f1_all_fault": 0.0,
+          "detected_pre_failure": false,
+          "detected_during_or_pre_failure": false,
+          "lead_time_minutes": null,
+          "offset_before_start_minutes": null,
+          "false_alarms_per_day": 1.399
+        }
+      ],
+      "top_10_features_gain": [
+        {
+          "feature": "DV_eletric_active_ratio",
+          "gain": 9973.732
+        },
+        {
+          "feature": "Towers_active_ratio",
+          "gain": 1214.013
+        },
+        {
+          "feature": "Oil_temperature_min",
+          "gain": 1033.098
+        },
+        {
+          "feature": "DV_pressure_min",
+          "gain": 649.375
+        },
+        {
+          "feature": "Oil_temperature_mean",
+          "gain": 484.053
+        },
+        {
+          "feature": "TP2_std",
+          "gain": 387.252
+        },
+        {
+          "feature": "DV_pressure_mean",
+          "gain": 310.042
+        },
+        {
+          "feature": "TP2_mean",
+          "gain": 309.308
+        },
+        {
+          "feature": "TP2_max",
+          "gain": 290.057
+        },
+        {
+          "feature": "Motor_current_min",
+          "gain": 221.971
+        }
+      ]
+    }
+  }
+}

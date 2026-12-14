@@ -1,0 +1,50 @@
+# P3 Ağ Deneyleri — Yalıtılmış Docker Compose Ortamı
+# Ana stack'ten bağımsız ağda çalışır; bitince `docker compose -f ... down -v` ile temizlenir.
+
+services:
+  exp-broker:
+    image: eclipse-mosquitto:2
+    container_name: pdm-exp-broker
+    volumes:
+      - ./mosquitto_bench.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./certs:/mosquitto/certs:ro
+    networks:
+      - netbench
+    healthcheck:
+      test: ["CMD", "mosquitto_pub", "-h", "127.0.0.1", "-p", "1883", "-t", "health/exp", "-m", "ok"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+      start_period: 2s
+
+  exp-client:
+    build:
+      context: .
+      dockerfile: Dockerfile.netbench
+    image: pdm-netbench:latest
+    container_name: pdm-exp-client
+    stop_grace_period: 1s
+    cap_add:
+      - NET_ADMIN
+    depends_on:
+      exp-broker:
+        condition: service_healthy
+    volumes:
+      - ../experiments:/app/experiments
+      - ../data:/app/data:ro
+      - ../models:/app/models:ro
+      - ../results:/app/results
+      - ../src:/app/src:ro
+    networks:
+      - netbench
+    environment:
+      EXP_BROKER_HOST: exp-broker
+      EXP_BROKER_PORT: "1883"
+      EXP_BROKER_TLS_PORT: "8883"
+      EXP_CA_CERT: /app/experiments/certs/ca.crt
+      PYTHONPATH: /app/src:/app/experiments
+
+networks:
+  netbench:
+    driver: bridge
+    name: pdm-netbench-net

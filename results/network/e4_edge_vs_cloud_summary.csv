@@ -1,0 +1,7 @@
+qos,architecture,architecture_label,msgs_per_hour,msgs_per_day,avg_payload_bytes_per_msg,avg_mqtt_bytes_per_msg,avg_wire_bytes_per_msg,payload_bytes_per_hour,payload_bytes_per_day,mqtt_bytes_per_hour,mqtt_bytes_per_day,mqtt_kb_per_day,mqtt_mb_per_month,wire_bytes_per_hour,wire_bytes_per_day,wire_kb_per_day,wire_mb_per_month,fleet_100_wire_gb_per_month,payload_saving_vs_cloud_pct,mqtt_saving_vs_cloud_pct,wire_saving_vs_cloud_pct
+0,cloud,Bulut (Tüm Ham Veri),360.0,8640.0,310.07,344.07,475.37,111625.9,2679022.1,123865.9,2972782.1,2903.11,85.052,171134.4,4107225.6,4010.96,117.509,11.4755,0.0,0.0,0.0
+0,edge,Uç (Yalnızca Pencere Öznitelikleri),60.0,1440.0,1196.68,1235.68,1364.31,71801.1,1723226.4,74141.1,1779386.4,1737.68,50.909,81858.4,1964601.6,1918.56,56.208,5.489,35.677,40.144,52.167
+0,edge_plus,Uç+ (Yalnızca Alarm + Saatlik Özet),1.071,25.7,437.01,474.94,606.94,468.0,11231.5,508.6,12206.4,11.92,0.349,650.0,15598.9,15.23,0.446,0.0436,99.581,99.589,99.62
+1,cloud,Bulut (Tüm Ham Veri),360.0,8640.0,310.07,350.07,482.25,111625.9,2679022.1,126025.9,3024622.1,2953.73,86.535,173611.2,4166668.8,4069.01,119.209,11.6415,0.0,0.0,0.0
+1,edge,Uç (Yalnızca Pencere Öznitelikleri),60.0,1440.0,1196.68,1241.68,1374.27,71801.1,1723226.4,74501.1,1788026.4,1746.12,51.156,82456.0,1978944.0,1932.56,56.618,5.5291,35.677,40.884,52.505
+1,edge_plus,Uç+ (Yalnızca Alarm + Saatlik Özet),1.071,25.7,437.01,480.94,613.82,468.0,11231.5,515.0,12360.6,12.07,0.354,657.3,15775.7,15.41,0.451,0.0441,99.581,99.591,99.621

@@ -1,0 +1,52 @@
+# MetroPT-3 Veri Seti Hava Kaçağı (Air Leak) Arıza Aralıkları
+# MetroPT-3 CSV dosyasında etiket sütunu bulunmamaktadır.
+# Aşağıdaki 4 arıza aralığı doğrudan UCI ML Repository (Dataset ID: 791)
+# resmi veri seti sayfasından ve UCI API yanıtından birebir doğrulanmıştır.
+#
+# Not: Veloso et al. (Scientific Data, 2022, "The MetroPT dataset for predictive
+# maintenance") makalesi 2022 tarihli MetroPT (2 hava kaçağı + 1 yağ kaçağı)
+# sürümünü kapsar. 2020 tarihli MetroPT-3 (4 hava kaçağı) sürümünün resmi
+# arıza tablosu UCI ML Repository ID 791 sayfasında ve Davari et al. (IEEE DSAA 2021)
+# çalışmasında yer almaktadır.
+
+dataset: "MetroPT-3 Dataset"
+uci_id: 791
+dataset_doi: "https://doi.org/10.24432/C5VW3R"
+source_url: "https://archive.ics.uci.edu/dataset/791/metropt+3+dataset"
+source_api_url: "https://archive.ics.uci.edu/api/dataset?id=791"
+
+failures:
+  - id: 1
+    start: "2020-04-18 00:00:00"
+    end: "2020-04-18 23:59:00"
+    failure_type: "Air leak"
+    severity: "High stress"
+    maintenance_report: null
+    source_url: "https://archive.ics.uci.edu/dataset/791/metropt+3+dataset"
+
+  - id: 2
+    start: "2020-05-29 23:30:00"
+    end: "2020-05-30 06:00:00"
+    failure_type: "Air Leak"
+    severity: "High stress"
+    # UCI kaynak tablosunda sıra numarası yazım hatasıyla "#1" ve bakım tarihi
+    # "Maintenance on 30Apr at 12:00" (muhtemelen 30May) olarak geçmektedir;
+    # kaynak metni bozulmadan korunmuştur.
+    maintenance_report: "Maintenance on 30Apr at 12:00"
+    source_url: "https://archive.ics.uci.edu/dataset/791/metropt+3+dataset"
+
+  - id: 3
+    start: "2020-06-05 10:00:00"
+    end: "2020-06-07 14:30:00"
+    failure_type: "Air Leak"
+    severity: "High stress"
+    maintenance_report: "Maintenance on 8Jun at 16:00"
+    source_url: "https://archive.ics.uci.edu/dataset/791/metropt+3+dataset"
+
+  - id: 4
+    start: "2020-07-15 14:30:00"
+    end: "2020-07-15 19:00:00"
+    failure_type: "Air Leak"
+    severity: "High stress"
+    maintenance_report: "Maintenance on 16Jul at 00:00"
+    source_url: "https://archive.ics.uci.edu/dataset/791/metropt+3+dataset"
