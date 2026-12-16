@@ -8,7 +8,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "${SCRIPT_DIR}"
 
 if ! command -v tectonic >/dev/null 2>&1; then
-  echo "HATA: 'tectonic' bulunamadı. macOS üzerinde 'brew install tectonic' ile kurabilirsiniz." >&2
+  echo "HATA: 'tectonic' bulunamadı. macOS: 'brew install tectonic', Windows: 'scoop install tectonic' ile kurabilirsiniz." >&2
   exit 1
 fi
 

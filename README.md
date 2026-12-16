@@ -98,7 +98,8 @@ iot-predictive-maintenance/
 ### Gereksinimler
 - **Python 3.12** ve **[uv](https://docs.astral.sh/uv/)**
 - **Docker** ve **Docker Compose v2**
-- Rapor derlemesi için **[tectonic](https://tectonic-typesetting.github.io/)** (`brew install tectonic`)
+- Rapor derlemesi için **[tectonic](https://tectonic-typesetting.github.io/)** (macOS: `brew install tectonic`, Windows: `scoop install tectonic` veya sitedeki kurulum adımları)
+- **Windows:** `.sh` betiklerini (`scripts/demo.sh`, `experiments/run_all.sh`, `report/build.sh`) Git Bash veya WSL içinden çalıştırın. Depodaki `.gitattributes` bu betiklerin LF satır sonuyla kalmasını sağlar
 
 ### Ortam Hazırlığı
 ```bash

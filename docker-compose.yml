@@ -44,7 +44,7 @@ services:
       start_period: 15s
 
   grafana:
-    image: grafana/grafana:latest
+    image: grafana/grafana:13.4.0  # sürüm sabitlendi; güncellerken panoyu test edin
     container_name: pdm-grafana
     restart: unless-stopped
     depends_on:
