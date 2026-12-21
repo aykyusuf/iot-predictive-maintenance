@@ -1,0 +1,20 @@
+# Satir sonu kurallari: Windows'ta da Linux konteynerlerinde calisan dosyalar LF kalir
+* text=auto
+*.sh text eol=lf
+*.conf text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+Dockerfile* text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.lock text eol=lf
+*.tex text eol=lf
+*.bib text eol=lf
+*.md text eol=lf
+*.csv text eol=lf
+# Ikili dosyalar
+*.pdf binary
+*.png binary
+*.pt binary
+*.joblib binary
