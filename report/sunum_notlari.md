@@ -1,5 +1,7 @@
 # IoT ile Kestirimci Bakım — Sunum Taslağı ve Canlı Demo Akışı
 
+> **Not:** Arıza #1 öncesindeki analog sensör kaydı sabit olduğundan +113 dk gerçek erken uyarı sayılmamalıdır; güncel yorum `IoT_Proje_Raporu.pdf` içindedir.
+
 **Süre Hedefi:** 12–15 dakika sunum + 3–4 dakika canlı demo + soru-cevap  
 **Toplam Slayt:** 12 slayt  
 **Hedef Kitle:** Akademik jüri / ders sunumu

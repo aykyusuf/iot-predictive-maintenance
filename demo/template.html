@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Kompresör Erken Uyarı Demosu</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --zemin:#14293A; --alan:#1D3A50; --derin:#0E1E2C; --metin:#fff; --ikincil:#C3D1DB;
+  --gecmis:#8FA5B5; --siluet:#486274; --model:#45CDBB; --eylem:#F0AE45; --eylem-hover:#FFC466; --uyari:#FF8571;
+  --display:"DIN Alternate","Bahnschrift","Avenir Next",sans-serif;
+  --text:"Avenir Next","Segoe UI","Carlito",sans-serif;
+  --ease:cubic-bezier(0.23,1,0.32,1);
+  --pad:56px;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--zemin);-webkit-font-smoothing:antialiased}
+body{color:var(--metin);font:500 20px/1.3 var(--text);font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;border:0;cursor:pointer;transition:transform 120ms var(--ease),background-color 150ms ease,color 150ms ease}
+button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+.page{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:0 var(--pad) 20px;max-width:1720px;margin:0 auto}
+
+header{height:64px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.tabs{display:flex;gap:32px}
+.tabs button{background:none;height:52px;font-weight:600;font-size:22px;color:var(--ikincil);position:relative;padding:0;white-space:nowrap}
+.tabs button[aria-selected=true]{color:#fff}
+.tabs button[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:#fff}
+.leaks{display:flex;align-items:center;gap:8px}
+.leaks span{font-size:18px;color:var(--ikincil);margin-right:4px;white-space:nowrap}
+.leaks button{background:var(--alan);height:44px;padding:0 14px;border-radius:8px;font-size:18px;font-weight:600;color:var(--ikincil);white-space:nowrap}
+.leaks button[aria-pressed=true]{background:var(--ikincil);color:var(--derin)}
+
+main{flex:1;display:flex;flex-direction:column}
+.say{padding-top:16px;min-height:120px;flex:none}
+.context{font-size:24px;line-height:1.25;color:var(--ikincil)}
+.big{font:700 clamp(46px,4.1vw,60px)/1.1 var(--display);margin-top:6px;text-wrap:balance}
+.big.in{animation:rise 260ms var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+
+.act{display:flex;align-items:center;gap:20px;min-height:64px;flex:none;margin-top:8px}
+.go{height:56px;padding:0 28px;border-radius:10px;font-weight:700;font-size:22px;background:var(--eylem);color:var(--derin);white-space:nowrap}
+.go.quiet{background:var(--alan);color:#fff}
+.go.done{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px var(--model)}
+.hint{color:var(--ikincil);flex:1;text-wrap:pretty}
+.sign{display:flex;align-items:center;gap:18px;flex:none}
+.clock{font:700 48px/1 var(--display)}
+.state{position:relative;width:196px;height:60px;border-radius:10px;overflow:hidden;font:700 34px/60px var(--display);text-align:center;color:var(--derin);background:var(--model)}
+.state b{position:absolute;inset:0;background:var(--uyari);opacity:0;transition:opacity 200ms var(--ease);font-weight:700}
+.state.warn b{opacity:1}
+
+.pic{position:relative;flex:1;display:flex;flex-direction:column;padding-top:36px;margin-top:10px;min-height:340px;max-height:560px}
+.row{display:grid;grid-template-columns:270px minmax(0,1fr) 150px;column-gap:24px;align-items:center;flex:1;min-height:0}
+.row.model{flex:none;height:44px}
+.row.first{margin-top:10px}
+.name{font-weight:600;font-size:22px;line-height:1.2}
+.name small{display:block;font-weight:500;font-size:18px;color:var(--ikincil)}
+.plot{position:relative;height:calc(100% - 12px);overflow:hidden;border-radius:6px}
+.plot svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.model .plot{height:22px}
+.cover{position:absolute;inset:0 -2px;background:#193145;border-left:3px solid #fff}
+.model .plot,.model .cover{background:var(--alan)}
+.val{text-align:right;font:700 36px/1 var(--display);white-space:nowrap}
+.val small{display:block;font:500 18px/1.3 var(--text);color:var(--ikincil);margin-top:3px}
+.model .val{font-size:28px;color:var(--ikincil)}
+.model .val.hit{color:var(--uyari)}
+.marks{position:absolute;top:0;bottom:0;pointer-events:none}
+.mark{position:absolute;top:0;bottom:28px;left:0;width:0;border-left:2px dashed #fff}
+.mark.warn{border-left:3px solid var(--uyari);opacity:0;transition:opacity 200ms var(--ease)}
+.mark.on{opacity:1}
+.mark span{position:absolute;top:0;left:10px;white-space:nowrap;font-weight:600;font-size:20px;line-height:28px}
+.mark.warn span{color:var(--uyari)}
+.mark.left span{left:auto;right:10px}
+.axis{position:relative;height:28px;flex:none;margin-left:294px;margin-right:174px;color:var(--ikincil);font-size:18px;line-height:28px}
+.axis i{position:absolute;font-style:normal;transform:translateX(-50%)}
+
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:40px;flex:none;margin-top:14px;min-height:82px}
+.notes h2{font:600 22px/1.3 var(--text)}
+.notes p{color:var(--ikincil);text-wrap:pretty}
+
+.line{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:28px;margin-top:64px;list-style:none;padding:0}
+.line::before{content:"";position:absolute;left:18px;right:calc(20% - 40px);top:14px;height:8px;background:var(--siluet)}
+.stop{position:relative;padding-top:58px}
+.stop::before{content:"";position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--zemin);box-shadow:inset 0 0 0 7px var(--gecmis)}
+.stop::after{content:"";position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--model);opacity:0;transform:scale(.9);transition:opacity 200ms var(--ease),transform 200ms var(--ease)}
+.stop.on::after{opacity:1;transform:none}
+.stop:last-child.on::after{background:var(--uyari)}
+.stop h2{font:700 30px/1.1 var(--display)}
+.stop p{margin-top:10px;color:var(--ikincil);text-wrap:pretty}
+.stop p.ex{color:#fff;font-weight:600;opacity:0;transition:opacity 200ms var(--ease)}
+.stop.on p.ex{opacity:1}
+.how .notes{margin-top:auto;padding-top:28px}
+
+@media (hover:hover) and (pointer:fine){
+  .go:not(.quiet):not(.done):hover{background:var(--eylem-hover)}
+  .go.quiet:hover,.leaks button[aria-pressed=false]:hover{background:var(--siluet);color:#fff}
+  .tabs button:hover{color:#fff}
+}
+@media (max-height:760px) and (min-width:1001px){
+  .say{padding-top:8px;min-height:104px}.big{font-size:46px}.pic{min-height:300px;margin-top:4px}.model.row{height:38px}
+  .notes{margin-top:8px}.notes p{font-size:18px}.page{padding-bottom:8px}
+  .val{font-size:30px}.val small{font-size:16px;line-height:1.15;margin-top:1px}.name{font-size:20px}.name small{font-size:16px}.notes{min-height:76px}
+  .line{margin-top:24px}.stop{padding-top:48px}.stop h2{font-size:26px}.stop p{font-size:18px;margin-top:6px}.how .notes{padding-top:12px}
+}
+@media (max-width:1240px){.leaks span{display:none}}
+@media (max-width:1000px){
+  :root{--pad:20px}
+  header{height:auto;flex-direction:column;align-items:flex-start;gap:10px;padding-top:8px}
+  .leaks{flex-wrap:wrap}
+  .big{font-size:32px}.context{font-size:20px}
+  .act{flex-wrap:wrap}.hint{flex-basis:100%;order:3}
+  .pic{max-height:none;margin-top:20px}
+  .pic.narrow{padding-top:60px}.narrow .mark.warn span{top:26px}
+  .row,.row.model{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 90px;height:auto;flex:none;margin-bottom:12px}
+  .row.model{grid-template-rows:auto 22px}
+  .plot{grid-row:2;grid-column:1/-1}.val{grid-column:2;grid-row:1}
+  .val{font-size:28px}.name,.val{position:relative;z-index:1;background:var(--zemin)}
+  .axis{margin:0}
+  .notes{grid-template-columns:1fr;gap:16px}
+  .line{grid-template-columns:1fr;margin-top:32px}
+  .line::before{left:14px;right:auto;top:18px;bottom:120px;width:8px;height:auto}
+  .stop{padding:4px 0 0 56px}
+}
+@media (max-width:420px){.tabs{gap:20px}.tabs button{font-size:19px}.leaks button{padding:0 11px;font-size:17px}.state{width:150px;font-size:28px}.clock{font-size:40px}.sign{gap:12px}}
+@media (prefers-reduced-motion:reduce){
+  .big.in{animation-name:fade}
+  .stop::after{transform:none}
+  button:active{transform:none}
+}
+@keyframes fade{from{opacity:0}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="tabs" role="tablist" aria-label="Bölümler">
+      <button role="tab" id="tab-watch" aria-controls="watch" aria-selected="true">Arızayı izle</button>
+      <button role="tab" id="tab-how" aria-controls="how" aria-selected="false">Nasıl çalışıyor?</button>
+    </div>
+    <div class="leaks" id="leaks" role="group" aria-label="Hava kaçağı seçin"><span>Hangi arıza?</span></div>
+  </header>
+
+  <main id="watch" role="tabpanel" aria-labelledby="tab-watch">
+    <div class="say" role="status">
+      <p class="context" id="context"></p>
+      <h1 class="big" id="big"></h1>
+    </div>
+    <div class="act">
+      <button class="go" id="go">Kaydı oynat</button>
+      <p class="hint" id="hint"></p>
+      <div class="sign">
+        <span class="clock" id="clock"></span>
+        <span class="state" id="state">NORMAL<b aria-hidden="true">UYARI</b></span>
+      </div>
+    </div>
+    <div class="pic" id="pic" role="img"></div>
+    <div class="notes">
+      <div><h2 id="n1h"></h2><p id="n1"></p></div>
+      <div><h2 id="n2h"></h2><p id="n2"></p></div>
+    </div>
+  </main>
+
+  <main id="how" class="how" role="tabpanel" aria-labelledby="tab-how" hidden>
+    <div class="say" role="status">
+      <p class="context">Trendeki bir ölçüm nasıl uyarıya dönüşüyor?</p>
+      <h1 class="big" id="howbig"></h1>
+    </div>
+    <div class="act"><button class="go" id="hgo">Bir ölçümü takip et</button><p class="hint">Ölçüm beş duraktan sırayla geçer.</p></div>
+    <ol class="line" id="line">
+      <li class="stop"><h2>Sensörler</h2><p>Kompresördeki 15 sensör, yaklaşık 10 saniyede bir ölçüm yapar.</p><p class="ex">Örnek: motor akımı, yağ sıcaklığı, hava basıncı</p></li>
+      <li class="stop"><h2>MQTT</h2><p>Cihazların küçük mesajlarla haberleştiği yol. Ölçümleri taşır.</p><p class="ex">Postacı gibi: mesajı alır, doğru yere bırakır</p></li>
+      <li class="stop"><h2>Uç cihaz</h2><p>Trene yakın küçük bilgisayar. Son 10 dakikayı 43 sayıyla özetler.</p><p class="ex">Örnek: ortalama, en az, en çok</p></li>
+      <li class="stop"><h2>Modeller</h2><p>Normal günleri öğrenmiş iki model bakar: bu özet alışılmışın dışında mı?</p><p class="ex">Her dakika yeniden karar verirler</p></li>
+      <li class="stop"><h2>Uyarı</h2><p>Art arda <span id="k"></span> kez sıra dışı çıkarsa uyarı verilir. Tek seferlik oynama uyarı üretmez.</p><p class="ex">Bakım ekibi ekranda görür</p></li>
+    </ol>
+    <div class="notes">
+      <div><h2>Bu ekranda ne gerçek?</h2><p>Sensör kaydı (2020) ve model kararları gerçek, kararlar önceden hesaplandı. Cihazlar bilgisayarda simüle edildi.</p></div>
+      <div><h2>Neden önemli?</h2><p>Arıza büyümeden haber gelirse bakım planlanabilir, tren yolda kalmadan kontrole alınabilir.</p></div>
+    </div>
+  </main>
+</div>
+
+<script>
+const DATA = /*DATA*/null;
+const $ = id => document.getElementById(id);
+const tr = (n, d = 1) => n.toFixed(d).replace('.', ',');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const LANES = [
+  {key:'Motor_current', name:'Motor akımı', sub:'Motor ne kadar zorlanıyor?', unit:'A', lo:0, hi:7, d:1, fill:true},
+  {key:'Oil_temperature', name:'Yağ sıcaklığı', sub:'Makine ne kadar ısındı?', unit:'°C', lo:45, hi:92, d:0},
+  {key:'Reservoirs', name:'Hava basıncı', sub:'Tankta ne kadar hava var?', unit:'bar', lo:6.8, hi:10.6, d:1}
+];
+const MODELS = [['Ana model','Isolation Forest'],['İkinci model','Autoencoder']];
+
+/* Her arızanın kendi anlatımı. Sayılar veriden gelir. */
+const STORY = {
+  1: l => ({
+    play: 'Kompresör duruyor, basınç ve sıcaklık sabit.',
+    end: `${l.models[0].offset} dakika önce uyardı ama kompresör duruyordu.`,
+    what: `Bu uyarıya temkinli bakın: modeller hava kaçağını değil, kompresörün uzun süre durmasını sıra dışı bulmuş olabilir.`
+  }),
+  2: l => runStory(l), 3: l => runStory(l),
+  4: l => ({
+    play: 'Motor dinlenmeden çalışıyor.',
+    end: `Sistem arızadan ${l.models[0].offset} dakika önce uyardı.`,
+    what: `${l.lastIdle ? 'Motor arızadan önce neredeyse hiç durmadı.' : 'Motor, arızadan önceki 2 saat boyunca hiç durmadı.'} İlk uyarı ${l.models[0].on[0][1] - l.models[0].on[0][0]} dakika sürdü, sonra yineledi.`
+  })
+};
+function runStory(l){ return {
+  play: 'Normal: motor çalışıyor, sonra dinleniyor.',
+  end: `Sistem arızadan ${l.models[0].offset} dakika önce uyardı.`,
+  what: `Motor normalde çalışır, sonra dinlenir. ${l.lastIdle} sonrasında hiç dinlenemedi: hava kaçtıkça çalışmaya devam etti.`
+};}
+
+let leak, story, raf = 0, t = 0, phase = 'idle', timers = [], beat = '';
+const el = {};
+
+const clockAt = m => { const x = (leak.t0 + Math.floor(m)) % 1440; return String(x / 60 | 0).padStart(2,'0') + ':' + String(x % 60).padStart(2,'0'); };
+const lead = o => o > 0 ? `${o} dk önce` : `${-o} dk sonra`;
+const alarmAt = i => leak.fail - leak.models[i].offset;
+const isOn = (i, m) => leak.models[i].on.some(([a, b]) => m >= a && m < b);
+
+function buildPicture(){
+  const pic = $('pic'); pic.innerHTML = '';
+  el.vals = []; el.covers = []; el.plots = [];
+  const row = (cls, name, sub) => {
+    const r = document.createElement('div'); r.className = 'row ' + cls;
+    r.innerHTML = `<div class="name">${name}<small>${sub}</small></div><div class="plot"><svg preserveAspectRatio="none"></svg><div class="cover"></div></div><div class="val"></div>`;
+    pic.append(r);
+    el.vals.push(r.querySelector('.val')); el.covers.push(r.querySelector('.cover')); el.plots.push(r.querySelector('.plot'));
+    return r;
+  };
+  LANES.forEach(s => row('', s.name, s.sub));
+  MODELS.forEach((m, i) => { const r = row('model' + (i ? '' : ' first'), m[0], ''); r.querySelector('.name').innerHTML = `${m[0]} <small style="display:inline">${m[1]}</small>`; });
+  pic.insertAdjacentHTML('beforeend', '<div class="axis"></div><div class="marks"><div class="mark fail"><span></span></div><div class="mark warn"><span></span></div></div>');
+  el.axis = pic.querySelector('.axis'); el.marks = pic.querySelector('.marks');
+  el.fail = pic.querySelector('.fail'); el.warn = pic.querySelector('.mark.warn');
+}
+
+function draw(){
+  const w = el.plots[0].clientWidth; if (!w) return;
+  const x = m => m / leak.span * w;
+  LANES.forEach((s, i) => {
+    const h = el.plots[i].clientHeight, y = v => h - 5 - (v - s.lo) / (s.hi - s.lo) * (h - 12);
+    let d = '', area = '', open = -1;
+    leak.sensors[s.key].forEach((v, m, all) => {
+      if (v == null) { open = -1; return; }
+      d += (open < 0 ? 'M' : 'L') + x(m).toFixed(1) + ' ' + y(v).toFixed(1);
+      if (open < 0) { area += 'M' + x(m).toFixed(1) + ' ' + y(s.lo); open = m; }
+      area += 'L' + x(m).toFixed(1) + ' ' + y(v).toFixed(1);
+      if (all[m + 1] == null) area += 'L' + x(m).toFixed(1) + ' ' + y(s.lo) + 'Z';
+    });
+    const svg = el.plots[i].firstChild; svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    svg.innerHTML = (s.fill ? `<path d="${area}" fill="var(--siluet)"/>` : '') +
+      `<path d="M0 ${h - 1}H${w}" stroke="var(--alan)" stroke-width="2"/><path d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>`;
+  });
+  leak.models.forEach((mo, i) => {
+    const svg = el.plots[3 + i].firstChild; svg.setAttribute('viewBox', `0 0 ${w} 22`);
+    svg.innerHTML = `<rect width="${w}" height="22" fill="var(--model)"/>` +
+      mo.on.map(([a, b]) => `<rect x="${x(a)}" width="${Math.max(3, x(Math.min(b, leak.span)) - x(a))}" height="22" fill="var(--uyari)"/>`).join('');
+  });
+  const p = $('pic').getBoundingClientRect(), q = el.plots[0].getBoundingClientRect();
+  el.marks.style.left = q.left - p.left + 'px'; el.marks.style.width = w + 'px';
+  const xa = x(alarmAt(0)), xf = x(leak.fail);
+  el.fail.style.left = xf + 'px'; el.warn.style.left = xa + 'px';
+  el.warn.classList.toggle('left', xa > 170); el.fail.classList.toggle('left', xf + 130 > w);
+  $('pic').classList.toggle('narrow', w < 500);
+  const step = w < 500 ? 60 : leak.span > 240 ? 60 : 30; let a = '';
+  for (let m = (step - leak.t0 % step) % step; m <= leak.span; m += step) if (x(m) > 18 || m === 0) a += `<i style="left:${Math.min(w - 22, Math.max(22, x(m)))}px">${clockAt(m)}</i>`;
+  el.axis.innerHTML = a;
+  paint();
+}
+
+function paint(){
+  const m = Math.min(t, leak.span), i = Math.floor(m), pct = m / leak.span * 100, started = phase !== 'idle';
+  el.covers.forEach(c => { c.style.transform = `translateX(${pct}%)`; });
+  LANES.forEach((s, k) => {
+    const arr = leak.sensors[s.key]; let j = i; while (j > 0 && arr[j] == null) j--;
+    el.vals[k].innerHTML = `${tr(arr[j] ?? 0, s.d)} ${s.unit}<small>normal ort. ${tr(DATA.normals[s.key], s.d)}</small>`;
+  });
+  leak.models.forEach((mo, k) => {
+    const hit = started && m >= alarmAt(k);
+    el.vals[3 + k].textContent = hit ? lead(mo.offset) : '?';
+    el.vals[3 + k].classList.toggle('hit', hit);
+  });
+  $('clock').textContent = clockAt(m);
+  const warn = started && isOn(0, i);
+  $('state').classList.toggle('warn', warn);
+  $('state').firstChild.data = warn ? '' : 'NORMAL'; $('state').lastChild.toggleAttribute('aria-hidden', !warn);
+  el.warn.classList.toggle('on', started && m >= alarmAt(0));
+  if (phase === 'play') $('hint').textContent = m < alarmAt(0) || warn ? 'Kayıt hızlı akıyor, uyarıdan sonra yavaşlıyor.' : 'Uyarı söndü, sistem izlemeye devam ediyor.';
+}
+
+function say(key, text){
+  if (beat === key) return; beat = key;
+  const b = $('big'); b.textContent = text; b.classList.remove('in'); void b.offsetWidth;
+  if (key !== 'ask') b.classList.add('in');
+}
+function setButton(){
+  const g = $('go');
+  g.className = 'go' + (phase === 'play' ? ' quiet' : phase === 'end' ? ' done' : '');
+  g.textContent = phase === 'play' ? 'Sona geç' : phase === 'end' ? 'Yeniden oynat' : 'Kaydı oynat';
+}
+function stop(){ cancelAnimationFrame(raf); timers.forEach(clearTimeout); timers = []; }
+
+function idle(){
+  stop(); phase = 'idle'; t = 0; story = STORY[leak.id](leak);
+  $('context').textContent = `${leak.day} 2020, saat ${leak.start}: bir metro treninin kompresörü hava kaçırmaya başladı.`;
+  say('ask', 'Sistem bu arızayı önceden görebildi mi?');
+  $('hint').textContent = 'O günün gerçek sensör kaydı, hızlandırılmış olarak.';
+  $('n1h').textContent = 'Neye bakıyoruz?';
+  $('n1').textContent = 'Kompresör, trenin basınçlı havasını üreten makine. Hava kaçarsa daha çok çalışmak zorunda kalır.';
+  $('n2h').textContent = 'Ekran nasıl okunur?';
+  $('n2').textContent = 'Üstte üç sensör, altta iki modelin kararı var. Yeşil "normal", kırmızı "uyarı" demek.';
+  $('pic').setAttribute('aria-label', 'Üç sensörün ve iki modelin zaman çizelgesi. Oynatınca dolacak.');
+  setButton(); draw();
+}
+function finish(){
+  stop(); phase = 'end'; t = leak.span; endText(); setButton(); paint();
+  $('hint').textContent = leak.sensors.Motor_current.some((v, i, all) => v == null && i < all.length - 1) ? 'Çizgideki boşluk: o dakikalarda kayıt yok.' : '';
+}
+function endText(){
+  say('end', story.end);
+  $('n1h').textContent = 'Ne oldu?'; $('n1').textContent = story.what;
+  $('n2h').textContent = 'Neden önemli?';
+  $('n2').textContent = `Ekip treni arıza büyümeden kontrole alabilir. Bedeli var: ana model günde ortalama ${tr(DATA.falsePerDay)} kez boşuna uyarıyor.`;
+  $('pic').setAttribute('aria-label', `Ana model saat ${leak.models[0].at}, ikinci model saat ${leak.models[1].at} uyardı. Arıza saat ${leak.start} başladı.`);
+}
+function narrate(){
+  if (t >= leak.fail) endText();
+  else if (t >= alarmAt(0)) say('warn', `${leak.models[0].at}: sistem uyardı. Arıza henüz başlamadı.`);
+  else say('play', story.play);
+}
+/* Üç bölüm: uyarıya kadar, uyarıdan arızaya, arızadan sonrası. Uyarı anı yavaş akar ki izlenebilsin. */
+function play(){
+  stop(); phase = 'play'; t = 0; beat = ''; setButton();
+  const a = alarmAt(0), clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const legs = [[0, a, clamp(a / 14, 2.5, 8)], [a, leak.fail, clamp(leak.models[0].offset / 15, 4, 8)], [leak.fail, leak.span, clamp((leak.span - leak.fail) / 18, 3, 8)]];
+  if (reduce.matches) {
+    [[a - 1, 0], [a, 2000], [leak.fail, 5000]].forEach(([m, ms]) => timers.push(setTimeout(() => { t = m; paint(); narrate(); }, ms)));
+    timers.push(setTimeout(finish, 7000)); return;
+  }
+  let leg = 0, from = performance.now();
+  const tick = now => {
+    let [s, e, sec] = legs[leg], p = (now - from) / 1000 / sec;
+    if (p >= 1) { from += sec * 1000; if (++leg === legs.length) { finish(); return; } [s, e, sec] = legs[leg]; p = Math.max(0, (now - from) / 1000 / sec); }
+    t = s + (e - s) * Math.min(1, p); paint(); narrate(); raf = requestAnimationFrame(tick);
+  };
+  narrate(); raf = requestAnimationFrame(tick);
+}
+
+function pick(id){
+  leak = DATA.leaks.find(l => l.id === id);
+  document.querySelectorAll('.leaks button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id == id));
+  el.fail.firstChild.textContent = `Arıza ${leak.start}`; el.warn.firstChild.textContent = `İlk uyarı ${leak.models[0].at}`;
+  idle();
+}
+
+let howTimers = [];
+function howReset(){ howTimers.forEach(clearTimeout); howTimers = []; $('howbig').textContent = 'Beş durakta: ölçümden uyarıya.'; document.querySelectorAll('.stop').forEach(s => s.classList.remove('on')); $('hgo').className = 'go'; $('hgo').textContent = 'Bir ölçümü takip et'; }
+$('hgo').onclick = () => {
+  howReset(); $('hgo').className = 'go quiet'; const stops = [...document.querySelectorAll('.stop')];
+  stops.forEach((s, i) => howTimers.push(setTimeout(() => s.classList.add('on'), i * 1400)));
+  howTimers.push(setTimeout(() => { $('howbig').textContent = `Kural basit: art arda ${DATA.k} kez sıra dışıysa uyar.`; $('hgo').className = 'go done'; $('hgo').textContent = 'Yeniden göster'; }, 4 * 1400 + 300));
+};
+function tab(how){
+  $('watch').hidden = how; $('how').hidden = !how; $('leaks').style.visibility = how ? 'hidden' : '';
+  $('tab-watch').setAttribute('aria-selected', !how); $('tab-how').setAttribute('aria-selected', how);
+  if (how) { if (phase === 'play') finish(); howReset(); } else draw();
+}
+$('tab-watch').onclick = () => tab(false); $('tab-how').onclick = () => tab(true);
+$('k').textContent = DATA.k;
+$('go').onclick = () => phase === 'play' ? finish() : play();
+DATA.leaks.forEach(l => { const b = document.createElement('button'); b.dataset.id = l.id; b.textContent = `#${l.id} ${l.day}`; b.onclick = () => pick(l.id); $('leaks').append(b); });
+buildPicture(); pick(2);
+new ResizeObserver(draw).observe($('pic'));
+</script>
+</body>
+</html>

@@ -11,7 +11,7 @@ Bu proje, gerçek metro hava kompresörü zaman serisi (**MetroPT-3**) ve turbof
   - **NASA C-MAPSS FD001 (RUL Kestirimi):** Motor bazlı ayrımla (80 eğitim / 20 doğrulama / 100 test motoru, RUL üst sınırı = 125, pencere = 30 döngü) **XGBoost**, tek yönlü **LSTM** ve **1D-CNN** modellerinin RMSE, MAE ve asimetrik NASA skoru ile karşılaştırılması.
 - **Canlı IoT Hattı (P2):** MetroPT-3 verisinin parametrik hızla MQTT üzerinden yeniden oynatılması, Edge Gateway'de gerçek zamanlı kayan pencere öznitelik çıkarımı, 3 modelin paralel çıkarımı ve ardışık k ≥ 3 pencere alarm kuralı, InfluxDB 2.7'ye kayıt ve Grafana canlı izleme panosu + Unified Alerting.
 - **Ağ ve İletişim Deneyleri (P3):** Yalıtılmış Docker + Linux `tc netem` test düzeneğinde temiz ağ QoS 0/1/2 (E1), bozulmuş ağ paket kaybı/gecikme (E2), gerçek tünel/hücresel bağlantı kesintilerinin ML tahminine etkisi (E3), kaynak kısıtlı cihaz tampon politikası (E3-B), Bulut vs Uç vs Uç+ bant genişliği (E4) ve TLS 8883 güvenlik ek yükü (E5).
-- **Akademik Rapor ve Sunum (P4):** IEEE konferans formatında (iki sütun, Türkçe) `tectonic` ile derlenen makale (`report/main.pdf`) ve 12 slaytlık sunum + canlı demo rehberi (`report/sunum_notlari.md`).
+- **Rapor ve Sunum (P4):** Ders proje raporu (`report/IoT_Proje_Raporu.pdf`), 12 slaytlık sunum notları (`report/sunum_notlari.md`) ve çevrimdışı gösterim sayfası (`demo/index.html`).
 
 ---
 
@@ -83,12 +83,10 @@ iot-predictive-maintenance/
 │   ├── network/                    # E1–E5 & E3-B CSV sonuçları ve SUMMARY.md
 │   └── figures/                    # ML, ağ ve Grafana ekran görüntüsü PNG'leri
 ├── docs/references.bib             # Doğrulanmış DOI kaynakçası
+├── demo/                           # Çevrimdışı gösterim sayfası (index.html) ve üreticisi
 └── report/
-    ├── main.tex                    # IEEEtran Türkçe makale kaynağı
-    ├── references.bib              # Makale kaynakçası
-    ├── build.sh                    # tectonic ile PDF derleme betiği
-    ├── main.pdf                    # Derlenmiş makale PDF'i
-    └── sunum_notlari.md            # 12 slaytlık sunum taslağı ve canlı demo akışı
+    ├── IoT_Proje_Raporu.pdf        # Ders proje raporu
+    └── sunum_notlari.md            # Sunum taslağı ve canlı demo akışı
 ```
 
 ---
@@ -98,8 +96,7 @@ iot-predictive-maintenance/
 ### Gereksinimler
 - **Python 3.12** ve **[uv](https://docs.astral.sh/uv/)**
 - **Docker** ve **Docker Compose v2**
-- Rapor derlemesi için **[tectonic](https://tectonic-typesetting.github.io/)** (macOS: `brew install tectonic`, Windows: `scoop install tectonic` veya sitedeki kurulum adımları)
-- **Windows:** `.sh` betiklerini (`scripts/demo.sh`, `experiments/run_all.sh`, `report/build.sh`) Git Bash veya WSL içinden çalıştırın. Depodaki `.gitattributes` bu betiklerin LF satır sonuyla kalmasını sağlar
+- **Windows:** `.sh` betiklerini (`scripts/demo.sh`, `experiments/run_all.sh`) Git Bash veya WSL içinden çalıştırın. Depodaki `.gitattributes` bu betiklerin LF satır sonuyla kalmasını sağlar
 
 ### Ortam Hazırlığı
 ```bash
@@ -152,11 +149,8 @@ Ana yığına dokunmadan yalıtılmış deney konteynerlerini ayağa kaldırır,
 ./experiments/run_all.sh --with-e3b
 ```
 
-### 5. Türkçe IEEE Raporunu Derleme
-```bash
-./report/build.sh
-# Çıktı: report/main.pdf
-```
+### 5. Çevrimdışı Gösterim Sayfası
+`demo/index.html` dosyası tarayıcıda çift tıklanarak açılır; kurulum ve internet gerektirmez. Kaydedilmiş Isolation Forest ve Autoencoder skorlarını yeniden oynatır (canlı MQTT hattı değildir).
 
 ---
 
@@ -172,6 +166,8 @@ Tüm sayılar doğrudan `results/` altındaki JSON ve CSV dosyalarından alınm�
 | Isolation Forest | **4 / 4** | **4 / 4** | +113 / +10 / +6 / +109 | 1,326 (142) | 0,4320 / 0,2103 | 0,0079 |
 | Dense Autoencoder | 3 / 4 | **4 / 4** | +118 / +5 / +1 / -175 | 0,813 (87) | **0,5285 / 0,4452** | 0,0079 |
 | XGBoost (3-Sınıf LOFO) | 1 / 4 | 3 / 4 | -31 / +2 / -2 / Kaçırdı | **0,693** (119) | 0,1957 / 0,1509 | 0,0020 |
+
+> **Uyarı süreleri hakkında:** Arıza #1 öncesinde (2020-04-17 09:20 – 04-18 00:18) bütün analog sensör kayıtları sabittir; bu nedenle IF +113 ve AE +118 dk gerçek erken uyarı sayılmamalıdır. IF için güvenilir uyarılar Arıza #2 (10 dk) ve #3 (6 dk) içindir. Ayrıntı: `report/IoT_Proje_Raporu.pdf`.
 
 *\*Pozitif değer arıza başlangıcından önceki erken uyarı süresini (lead time), negatif değer arıza başladıktan sonraki geç tespiti gösterir.*
 
